@@ -1,4 +1,4 @@
 * Examples
 * Code overview
- - Philosophy
- - Diagram
+ ** Philosophy
+ ** Diagram
