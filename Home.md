@@ -10,6 +10,9 @@ The FlowControl toolbox is an open-source toolbox addressing the simulation and 
 <img src="illustrations/cylinder_stabilization.gif" alt="Animated GIF featuring the stabilization of the flow past a cylinder at Re=100. The self-sustained, periodic oscillations of the flow (known as vortex shedding) gradually disappear as the controller actuates the flow. The feedback controller uses a sensor in the wake and actuates the flow on the poles of the cylinder. More details are given below." width="500"/>
 </p>
 
+[[illustrations/cylinder_stabilization.gif]]
+
+
 ## Introduction
 The primary goal of the toolbox is the design and implementation of feedback control algorithms, but it may be used for a variety of other topics such as model reduction or identification, actuator and sensor placement study... 
 
