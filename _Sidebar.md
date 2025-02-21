@@ -1,5 +1,5 @@
 * [Home](https://github.com/Netflix/Hystrix/wiki)
 * [Getting Started](https://github.com/Netflix/Hystrix/wiki/Getting-Started)
 * [How It Works](https://github.com/Netflix/Hystrix/wiki/How-it-Works)
-* [How To Use](https://github.com/Netflix/Hystrix/wiki/How-To-Use)
+* [Examples](https://github.com/Netflix/Hystrix/wiki/How-To-Use)
 * [FAQ](https://github.com/Netflix/Hystrix/wiki/FAQ%20:%20Operational)
