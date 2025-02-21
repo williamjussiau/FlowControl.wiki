@@ -28,7 +28,7 @@ The core of the toolbox is in Python and relies on [FEniCS 2019.1.0](https://fen
 <img src="illustrations/fenics_banner.png" alt="FEniCS Project banner, featuring a flame meshed with colorful elements and the text fenics project next to it." width="300"/>
 </p>
 
-
+[[illustrations/fenics_banner.png]
 
 ## What the toolbox offers
 ### Simulation
