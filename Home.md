@@ -1,4 +1,6 @@
 Welcome to the FlowControl wiki!
+Learn more about [[How It Works]] and [[How To Use]].
+
 
 # :cyclone: FlowControl 
 The FlowControl toolbox is an open-source toolbox addressing the simulation and control of 2D incompressible flows. It aims at providing a user-friendly way to simulate flows with actuators and sensors, and a possibility to readily define new use-cases.
@@ -298,4 +300,3 @@ This README has been optimized for accessibility based on GitHub's blogpost "[Ti
 
 
 
-Learn more about [[How It Works]] and [[How To Use]].
