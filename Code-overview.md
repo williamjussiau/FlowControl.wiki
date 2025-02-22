@@ -1,4 +1,6 @@
 ## Basic use
+---
+
 ### Define a new use-case: inherit FlowSolver abstract class
 The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
 
@@ -20,6 +22,7 @@ For the two aforementioned examples, these methods are reimplemented in the clas
 ```You also need to be able to provide a mesh that is consistent with your definition of boundaries```
 
 
+---
 
 ### Attach ```Sensor```s and ```Actuator```s to an instance of a ```FlowSolver``` subclass
 In order to perform sensing and actuation (in order to close the loop), dedicated classes ```Sensor``` and ```Actuator``` are proposed. They are not aimed at being instantiated, but rather inherited.
@@ -45,6 +48,7 @@ params_control = ParamControl(
 )
 ```
 
+---
 ### Run a closed-loop simulation
 Once a use-case has been defined by implementing the corresponding class, the basic feedback syntax has the following philosophy:
 ``` py
