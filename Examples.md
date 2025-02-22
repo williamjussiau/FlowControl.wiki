@@ -1,5 +1,5 @@
-# Flow past a cylinder at Re=100
-#### Illustration
+## Flow past a cylinder at Re=100
+### Illustration
 
 <p align="center">
 <img src="illustrations/cylinder_baseflow.png" alt="Stationary solution of the flow past a cylinder at Re=100. The base flow is symetric with respect to the axis x_2=0 and features a long recirculation bubble after the cylinder obstacle." width="400"/>
@@ -17,7 +17,7 @@ Stationary solution
 Periodic attractor (stable limit cycle)
 </p>
 
-#### Feedback configuration
+### Feedback configuration
 The default feedback configuration (same as in [Jussiau, W., Leclercq, C., Demourant, F., & Apkarian, P. (2022). Learning linear feedback controllers for suppressing the vortex-shedding flow past a cylinder. _IEEE Control Systems Letters_, 6, 3212-3217.](https://hal.science/hal-03947469/document)) is as follows:
 * Cross-stream velocity measurement $y(t)=v_2({x_s}, t)$ in the wake at ${x_s} = [3, 0]$,
 
@@ -37,8 +37,8 @@ where $u(t)$ is the control input, $l = \frac{1}{2} D  \sin  \left( \frac{\delta
 
 
 
-# Flow over an open cavity at Re=7500
-#### Illustration
+## Flow over an open cavity at Re=7500
+### Illustration
 
 
 <p align="center">
@@ -63,7 +63,7 @@ Contrary to the cylinder, the attractor on the cavity at Re=7500 is quasi-period
 <img src="illustrations/cavity_timeresp_zoom.png" alt="Snapshot of the attractor of the flow over an open cavity at Re=7500" width="400"/>
 </p>
 
-#### Feedback configuration
+### Feedback configuration
 The default feedback configuration (same as in [Leclercq et al. (2019). Linear iterative method for closed-loop control of quasiperiodic flows. _Journal of Fluid Mechanics_, 868, 26-65.](https://hal.science/hal-02296280/document)) is as follows:
 *  Actuation is produced near the upstream edge of the cavity by a volume force $f({x}, t)=B({x}) u(t)$ in the momentum equation, acting on the cross-stream velocity, with:
 
