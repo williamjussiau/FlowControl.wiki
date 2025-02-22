@@ -6,5 +6,6 @@ Beware that the user is the sole responsible for the conherence of the mesh with
 
 
 ## Visualization
-[Paraview](https://www.paraview.org/) 
-![paraview](https://github.com/user-attachments/assets/6658c108-1506-4057-92d7-a7a64d978b50) is suggested for visualizations, whether it be for ```csv``` timeseries or fields saved as ```xdmf```.
+![paraview](https://github.com/user-attachments/assets/6658c108-1506-4057-92d7-a7a64d978b50)
+
+[Paraview](https://www.paraview.org/) is suggested for visualizations, whether it be for ```csv``` timeseries or fields saved as ```xdmf```.
