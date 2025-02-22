@@ -17,7 +17,7 @@ The simulation revolves around the abstract class ```FlowSolver``` that implemen
 
 For the two aforementioned examples, these methods are reimplemented in the classes ```CylinderFlowSolver``` and ```CavityFlowSolver``` that inherit from ```FlowSolver```.
 
-_**You also need to be able to provide a mesh that is consistent with your definition of boundaries**_
+```You also need to be able to provide a mesh that is consistent with your definition of boundaries```
 
 
 
