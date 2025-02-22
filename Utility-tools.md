@@ -1,5 +1,6 @@
 ## Mesh generation
 ![gmsh](https://github.com/user-attachments/assets/194818f3-9cd5-4233-a10c-aaeaf617063f)
+<img src="[drawing.jpg](https://github.com/user-attachments/assets/194818f3-9cd5-4233-a10c-aaeaf617063f)" alt="drawing" width="200"/>
 
 No meshing tools are shipped with this code, but [gmsh](https://gmsh.info/) (and [its Python API](https://pypi.org/project/gmsh/)) is suggested for generating meshes. The mesh should be exported to ```xdmf``` format, which can be generated thanks to [meshio](https://github.com/nschloe/meshio/tree/main). 
 
