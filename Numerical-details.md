@@ -29,4 +29,9 @@ When one or several actuators are used, an additional term ```-dot(f, v) * dx```
 _make_varf(self, order: int, **kwargs) -> dolfin.Form
 _make_solver(self, **kwargs) -> Any
 ``` 
-from the abstract class ```FlowSolver``` to implement new schemes.
+from the abstract class ```FlowSolver``` to implement new schemes. The FEM elements may be replaced with elements available within FEniCS by overriding:
+```py
+_make_function_spaces(self) -> tuple[dolfin.FunctionSpace, ...]
+```
+The use of nodal-enriched (or 'bubble') elements is not straightforward and may break part of the code.
+
