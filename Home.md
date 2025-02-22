@@ -1,4 +1,4 @@
-Welcome to the 🌀FlowControl wiki!
+Welcome to the 🌀FlowControl Wiki!
 
 ## Contents
 1. content 1
