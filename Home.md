@@ -1,6 +1,6 @@
 Welcome to the 🌀FlowControl Wiki!
 
-## Contents
+## Contents of the Wiki
 1. content 1
 1. content 2
 1. content 3
