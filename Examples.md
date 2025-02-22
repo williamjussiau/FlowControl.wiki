@@ -24,7 +24,7 @@ Stationary solution
 Periodic attractor (stable limit cycle)
 </p>
 
-### Feedback configuration
+### Description
 The default feedback configuration (same as in [Jussiau, W., Leclercq, C., Demourant, F., & Apkarian, P. (2022). Learning linear feedback controllers for suppressing the vortex-shedding flow past a cylinder. _IEEE Control Systems Letters_, 6, 3212-3217.](https://hal.science/hal-03947469/document)) is as follows:
 * Cross-stream velocity measurement $y(t)=v_2({x_s}, t)$ in the wake at ${x_s} = [3, 0]$,
 
@@ -41,6 +41,10 @@ where $u(t)$ is the control input, $l = \frac{1}{2} D  \sin  \left( \frac{\delta
 <p align="center">
 <img src="illustrations/cylinder_domain.png" alt="Description of the feedback configuration of the cylinder. The cross-stream velocity sensor (black dot) in the wake (red wave) can be fed to the controller K (in blue) and conveyed back to the actuators at the poles of the cylinder (in green)." width="400"/>
 </p>
+
+### Implementation
+To be filled in
+
 
 
 
@@ -70,7 +74,7 @@ Contrary to the cylinder, the attractor on the cavity at Re=7500 is quasi-period
 <img src="illustrations/cavity_timeresp_zoom.png" alt="Snapshot of the attractor of the flow over an open cavity at Re=7500" width="400"/>
 </p>
 
-### Feedback configuration
+### Description
 The default feedback configuration (same as in [Leclercq et al. (2019). Linear iterative method for closed-loop control of quasiperiodic flows. _Journal of Fluid Mechanics_, 868, 26-65.](https://hal.science/hal-02296280/document)) is as follows:
 *  Actuation is produced near the upstream edge of the cavity by a volume force $f({x}, t)=B({x}) u(t)$ in the momentum equation, acting on the cross-stream velocity, with:
 
@@ -88,3 +92,5 @@ $$y(t) = \int_{x_1=1}^{1.1}   \left.  \frac{\partial v_1(x, t)}{\partial x_2} \r
 </p>
 
 
+### Implementation
+To be filled in
