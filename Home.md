@@ -97,6 +97,11 @@ The toolbox provides additional utility related to flow control:
 * Can be used as backend in an optimization tool (as in [Jussiau, W., Leclercq, C., Demourant, F., & Apkarian, P. (2022). Learning linear feedback controllers for suppressing the vortex-shedding flow past a cylinder. _IEEE Control Systems Letters_, 6, 3212-3217.](https://hal.science/hal-03947469/document)).
 
 
+## What the toolbox does not offer
+### Meshing
+### Visualization
+See related entries in Wiki
+
 
 ## Roadmap
 The current roadmap is as follows:
