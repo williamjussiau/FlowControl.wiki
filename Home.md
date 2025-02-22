@@ -1,8 +1,12 @@
 Welcome to the FlowControl wiki!
-Learn more about [[How It Works]] and [[How To Use]].
+
+## Contents
+1. helo
+1. helo bis
+1. tagada
 
 
-# :cyclone: FlowControl 
+# FlowControl 
 The FlowControl toolbox is an open-source toolbox addressing the simulation and control of 2D incompressible flows. It aims at providing a user-friendly way to simulate flows with actuators and sensors, and a possibility to readily define new use-cases.
 
 
