@@ -1,6 +1,6 @@
 * [Home](https://github.com/williamjussiau/FlowControl/wiki)
 * [Getting started](https://github.com/williamjussiau/FlowControl/wiki/Getting-Started)
-* [Code details](https://github.com/williamjussiau/FlowControl/wiki/Code-details)
+* [Code overview](https://github.com/williamjussiau/FlowControl/wiki/Code-overview)
 * [Numerical details](https://github.com/williamjussiau/FlowControl/wiki/Numerical-details)
 * [Utility tools](https://github.com/williamjussiau/FlowControl/wiki/Utility)
 * [Examples](https://github.com/williamjussiau/FlowControl/wiki/Examples)
