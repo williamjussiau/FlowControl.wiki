@@ -27,7 +27,6 @@ The core of the toolbox is in Python and relies on [FEniCS 2019.1.0](https://fen
 <img src="illustrations/fenics_banner.png" alt="FEniCS Project banner, featuring a flame meshed with colorful elements and the text fenics project next to it." width="300"/>
 </p>
 
-[[illustrations/fenics_banner.png]
 
 ## What the toolbox offers
 ### Simulation
@@ -104,14 +103,6 @@ The ```conda```  environment required to run the code can be extracted from the 
 
 
 
-
-### Meshing tools
-No meshing tools are shipped with this code, but [gmsh](https://gmsh.info/) (and [its Python API](https://pypi.org/project/gmsh/)) are suggested for generating meshes. The mesh should be exported to ```xdmf``` format, which can be reached thanks to [meshio](https://github.com/nschloe/meshio/tree/main).
-
-
-
-### Visualization
-[Paraview](https://www.paraview.org/) is suggested for visualizations, whether it be for ```csv``` timeseries or fields saved as ```xdmf```.
 
 
 
