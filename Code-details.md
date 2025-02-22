@@ -1,4 +1,4 @@
-## Code overview
+# Code overview
 
 ### Define a new use-case: inherit FlowSolver abstract class
 The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
@@ -63,3 +63,14 @@ for _ in range(fs.params_time.num_steps):
 ```
 
 See examples for a more detailed description.
+
+
+
+# Meshing tools
+No meshing tools are shipped with this code, but [gmsh](https://gmsh.info/) (and [its Python API](https://pypi.org/project/gmsh/)) are suggested for generating meshes. The mesh should be exported to ```xdmf``` format, which can be reached thanks to [meshio](https://github.com/nschloe/meshio/tree/main).
+
+
+
+# Visualization
+[Paraview](https://www.paraview.org/) is suggested for visualizations, whether it be for ```csv``` timeseries or fields saved as ```xdmf```.
+
