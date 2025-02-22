@@ -110,16 +110,20 @@ Their contribution does not go into the same function:
 * FORCE is seamless
 * BC goes somewhere in _make_bcs() and should be handled by the user. An example can be found in ```examples/cylinder/cylinderflowsolver.py``` in ```_make_bcs()```, as follows:
 ```py
-bcu_actuation_up = dolfin.DirichletBC(
-    self.W.sub(0),
-    self.params_control.actuator_list[0].expression,
-    self.get_subdomain["actuator_up"],
-    )
-bcu_actuation_lo = dolfin.DirichletBC(
-    self.W.sub(0),
-    self.params_control.actuator_list[1].expression,
-    self.get_subdomain["actuator_lo"],
-    )
+def _make_bcs(self):
+    ...
+    bcu_actuation_up = dolfin.DirichletBC(
+        self.W.sub(0),
+        self.params_control.actuator_list[0].expression,
+        self.get_subdomain["actuator_up"],
+        )
+    bcu_actuation_lo = dolfin.DirichletBC(
+        self.W.sub(0),
+        self.params_control.actuator_list[1].expression,
+        self.get_subdomain["actuator_lo"],
+        )
+    ...
+    return BoundaryConditions(bcu=bcu, bcp=[])
 ```
 
 ### Sensors
