@@ -70,22 +70,8 @@ Two classic [oscillator flows](https://journals.aps.org/prfluids/pdf/10.1103/Phy
 
 
 
-### Numerical details
-+ For discretization in space, the Finite Element Method is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure).
-
-+ For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term
-is treated implicitly).
-
-+ The equations are implemented using a perturbation formulation: 
-    - the field $v(x,t)$ is decomposed as $v(x,t) = V(x) + v'(x, t)$,
-    - $V(x)$ is computed first,
-    - then, we can compute the time evolution of $v'(x,t)$.
-
-+ To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones.
 
 
----
----
 ## Examples of use of the toolbox
 The following articles were based on previous versions of the code:
 * [Jussiau, W., Leclercq, C., Demourant, F., & Apkarian, P. (2022). Learning linear feedback controllers for suppressing the vortex-shedding flow past a cylinder. _IEEE Control Systems Letters_, 6, 3212-3217.](https://hal.science/hal-03947469/document)
@@ -100,7 +86,7 @@ The following articles were based on previous versions of the code:
 
 
 
-### Additional uses of the toolbox
+## Additional uses of the toolbox
 The toolbox provides additional utility related to flow control:
 * Compute dynamic operators A, B, C, D and mass matrix E,
 * Restart a simulation from a previous one,
