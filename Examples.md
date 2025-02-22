@@ -92,5 +92,4 @@ $$y(t) = \int_{x_1=1}^{1.1}   \left.  \frac{\partial v_1(x, t)}{\partial x_2} \r
 To be filled in
 
 ### Related article
-## Articles using the previous versions of the toolbox
 * [Jussiau, W., Demourant, F., Leclercq, C., & Apkarian, P. (2025). Control of a Class of High-Dimensional Nonlinear Oscillators: Application to Flow Stabilization. IEEE Transactions on Control Systems Technology.](https://ieeexplore.ieee.org/abstract/document/10884641/)
