@@ -70,10 +70,30 @@ See examples for a more detailed description.
 
 ## More details
 
-### Initialization of a FlowSolver
+### Initializations in general
+#### Initialization of a FlowSolver
 Timeline of function calls at ```__init__``` for example.
 
+#### Initialize time-stepping
+
+#### Initial guess for base flow computation
+
+#### Initial perturbation of initial state
+
 ### Actuators
+#### Principle
+#### Defining new actuators
+#### Types of actuators
+Their contribution does not go into the same function: FORCE is seamless, BC goes somewhere in _make_bcs()
 
 ### Sensors
+#### Principle
+#### Defining new sensors
+
+### Saving files
+#### save every
+
+
+
+
 
