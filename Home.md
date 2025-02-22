@@ -101,6 +101,7 @@ The toolbox provides additional utility related to flow control:
 ### Meshing
 ### Visualization
 See related entries in Wiki
+### PDEs outside incompressible 2D Navier-Stokes flows
 
 
 ## Roadmap
