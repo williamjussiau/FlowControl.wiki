@@ -21,4 +21,8 @@ F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     - div(u) * q * dx
 ```
 
-+ To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the method ```_make_varf(self, order: int, **kwargs) -> dolfin.Form``` from the abstract class ```FlowSolver``` to implement new schemes.
++ To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the method 
+```py
+_make_varf(self, order: int, **kwargs) -> dolfin.Form
+``` 
+from the abstract class ```FlowSolver``` to implement new schemes.
