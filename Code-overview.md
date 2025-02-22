@@ -77,8 +77,12 @@ Timeline of function calls at ```__init__``` for example.
 #### Initialize time-stepping
 
 #### Initial guess for base flow computation
++ good practice is to do Picard iterations, then Newton
 
 #### Initial perturbation of initial state
+
+#### FlowSolverParameters
+user_data: dict
 
 ### Actuators
 #### Principle
@@ -93,7 +97,11 @@ Their contribution does not go into the same function: FORCE is seamless, BC goe
 ### Saving files
 #### save every
 
+### Controller
+#### What is this class
+```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
 
-
+#### What is ```step```
+Wrapper around ```control.StateSpace.forced_response```
 
 
