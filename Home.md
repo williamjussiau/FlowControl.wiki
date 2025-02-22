@@ -89,16 +89,6 @@ The following articles were based on previous versions of the code:
 
 
 
----
----
-## Installation 🛠️
-### conda
-The ```conda```  environment required to run the code can be extracted from the file ```environment.yml```. Additional path tweaking may be required for all FEniCS (```dolfin``` module) and custom modules to be found.
-
-### Docker :whale:
-[coming soon]
-
-
 
 
 
