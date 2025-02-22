@@ -35,5 +35,5 @@ The FEM elements may be replaced with elements available within FEniCS by overri
 ```py
 _make_function_spaces(self) -> tuple[dolfin.FunctionSpace, ...]
 ```
-The use of nodal-enriched (or 'bubble') elements is not straightforward and may break part of the code.
+The use of nodal-enriched (or 'bubble') elements is not straightforward and may break parts of the code.
 
