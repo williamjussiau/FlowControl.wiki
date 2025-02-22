@@ -72,5 +72,11 @@ See examples for a more detailed description.
 
 
 ## More details
+
+### Initialization of a FlowSolver
 Timeline of function calls at ```__init__``` for example.
+
+### Actuators
+
+### Sensors
 
