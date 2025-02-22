@@ -4,20 +4,16 @@ Ve = dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)
 Pe = dolfin.FiniteElement("CG", self.mesh.ufl_cell(), 1)
 ```
 
-+ For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The equations read as follows:
++ For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The variational formulation for an unactuated flow reads as follows:
 ```py
-        F2 = (
-            dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
-            + dot(dot(U0, nabla_grad(u)), v) * dx
-            + dot(dot(u, nabla_grad(U0)), v) * dx
-            + invRe * inner(nabla_grad(u), nabla_grad(v)) * dx
-            + dolfin.Constant(b0_2) * dot(dot(u_n, nabla_grad(u_n)), v) * dx
-            + dolfin.Constant(b1_2) * dot(dot(u_nn, nabla_grad(u_nn)), v) * dx
-            - p * div(v) * dx
-            - div(u) * q * dx
-            - dot(f, v) * dx
-            - shift * dot(u, v) * dx
-        )
+F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
+    + dot(dot(U0, nabla_grad(u)), v) * dx
+    + dot(dot(u, nabla_grad(U0)), v) * dx
+    + 1/Re * inner(nabla_grad(u), nabla_grad(v)) * dx
+    + 2 * dot(dot(u_n, nabla_grad(u_n)), v) * dx
+    + -1 * dot(dot(u_nn, nabla_grad(u_nn)), v) * dx
+    - p * div(v) * dx
+    - div(u) * q * dx
 ```
 
 + The equations are implemented using a perturbation formulation: 
