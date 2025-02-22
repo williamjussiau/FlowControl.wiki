@@ -1,7 +1,7 @@
 ## Contents
-1. <a href="#installation">Installman</a>
-1. <a href="#hello">&ldquo;Hello World!&rdquo;</a>
-1. <a href="#building">Building</a>
+1. <a href="#installation">Installation</a>
+1. <a href="#hello">Test run</a>
+
 
 <a name="installation" />
 
@@ -15,6 +15,6 @@ The ```conda```  environment required to run the code can be extracted from the 
 [coming soon]
 
 ### Test run
-import dolfin
+import dolfin, then run examples
 
 
