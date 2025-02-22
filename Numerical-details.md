@@ -21,7 +21,7 @@ F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     - div(u) * q * dx
 ```
 
-When one or several actuators are used, an additional term ```-dot(f, v) * dx``` is appended to the variational form, where ```f``` contains all the __volumic force__ actuators contributions.
+When one or several actuators are used, an additional term ```-dot(f, v) * dx``` is appended to the variational form, where ```f``` contains all the *volumic force* actuators contributions.
 
 
 + To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the following methods:
