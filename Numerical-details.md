@@ -1,5 +1,4 @@
-+ For discretization in space, the Finite Element Method (FEM) is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure). 
-In the code, they are repectively defined as:
++ For discretization in space, the Finite Element Method (FEM) is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure). In the code, they are repectively defined as:
  - ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)```
  - ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 1)```
 
