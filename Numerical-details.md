@@ -1,6 +1,6 @@
 + For discretization in space, the Finite Element Method (FEM) is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure). In the code, they are repectively defined as:
- - ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)```
- - ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 1)```
+ ++ ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)```
+ ++ ```dolfin.VectorElement("CG", self.mesh.ufl_cell(), 1)```
 
 + For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term
 is treated implicitly).
