@@ -21,7 +21,6 @@ For the two aforementioned examples, these methods are reimplemented in the clas
 ```You also need to be able to provide a mesh that is consistent with your definition of boundaries```
 
 
----
 
 ### Attach ```Sensor```s and ```Actuator```s to an instance of a ```FlowSolver``` subclass
 In order to perform sensing and actuation (in order to close the loop), dedicated classes ```Sensor``` and ```Actuator``` are proposed. They are not aimed at being instantiated, but rather inherited.
@@ -47,7 +46,6 @@ params_control = ParamControl(
 )
 ```
 
----
 ### Run a closed-loop simulation
 Once a use-case has been defined by implementing the corresponding class, the basic feedback syntax has the following philosophy:
 ``` py
