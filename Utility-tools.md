@@ -9,6 +9,6 @@ Beware that the user is the sole responsible for the conherence of the mesh with
 
 
 ## Visualization
-<img src="https://github.com/user-attachments/assets/6658c108-1506-4057-92d7-a7a64d978b50" alt="paraview logo" height="100"/>
+<img src="https://github.com/user-attachments/assets/6658c108-1506-4057-92d7-a7a64d978b50" alt="paraview logo" height="90"/>
 
 [Paraview](https://www.paraview.org/) is suggested for visualizations, whether it be for ```csv``` timeseries or fields saved as ```xdmf```.
