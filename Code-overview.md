@@ -90,7 +90,7 @@ Timeline of function calls at ```__init__``` for example.
 _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 ```
 
-#### Initial perturbation of initial state
+#### Perturbation of initial state
 ```py
 _default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius: float = 1.0) -> dolfin.Function
 ```
