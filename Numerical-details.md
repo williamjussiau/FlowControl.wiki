@@ -4,6 +4,11 @@ Ve = dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)
 Pe = dolfin.FiniteElement("CG", self.mesh.ufl_cell(), 1)
 ```
 
++ The equations are implemented using a perturbation formulation: 
+    - the field $v(x,t)$ is decomposed as $v(x,t) = V(x) + v'(x, t)$,
+    - $V(x)$ is computed first,
+    - then, we can compute the time evolution of $v'(x,t)$.
+
 + For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The variational formulation for an unactuated flow reads as follows:
 ```py
 F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
@@ -16,9 +21,4 @@ F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     - div(u) * q * dx
 ```
 
-+ The equations are implemented using a perturbation formulation: 
-    - the field $v(x,t)$ is decomposed as $v(x,t) = V(x) + v'(x, t)$,
-    - $V(x)$ is computed first,
-    - then, we can compute the time evolution of $v'(x,t)$.
-
-+ To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones.
++ To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the method ```_make_varf(self, order: int, **kwargs) -> dolfin.Form``` from the abstract class ```FlowSolver``` to implement new schemes.
