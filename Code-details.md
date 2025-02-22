@@ -44,7 +44,7 @@ params_control = ParamControl(
 )
 ```
 
-### Running a closed-loop simulation
+### Run a closed-loop simulation
 Once a use-case has been defined by implementing the corresponding class, the basic feedback syntax has the following philosophy:
 ``` py
 # Instantiate and initialize FlowSolver object
