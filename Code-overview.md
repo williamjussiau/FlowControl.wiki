@@ -84,6 +84,8 @@ Timeline of function calls at ```__init__``` for example.
 #### FlowSolverParameters
 user_data: dict
 
+#### Inlet flow profile
+
 ### Actuators
 #### Principle
 #### Defining new actuators
