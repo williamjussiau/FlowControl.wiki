@@ -9,7 +9,7 @@ Pe = dolfin.FiniteElement("CG", self.mesh.ufl_cell(), 1)
     - $V(x)$ is computed first,
     - then, we can compute the time evolution of $v'(x,t)$.
 
-+ For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The variational formulation for an unactuated flow reads as follows:
++ For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The variational formulation of the equations for an unactuated flow reads as follows:
 ```py
 F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     + dot(dot(U0, nabla_grad(u)), v) * dx
@@ -20,6 +20,9 @@ F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     - p * div(v) * dx
     - div(u) * q * dx
 ```
+
+When one or several actuators are used, an additional term ```-dot(f, v) * dx``` is appended to the variational form, where ```f``` contains all the actuators contributions.
+
 
 + To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the method:
 ```py
