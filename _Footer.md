@@ -1,1 +1,1 @@
-Default footer
+Powered by GitHub
