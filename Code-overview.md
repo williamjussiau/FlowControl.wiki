@@ -1,9 +1,13 @@
 ## Convention
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
+User is responsible for parallel execution when implementing new sensors.
+
+User is responsible for mesh coherence with respect to boundary conditions.
+
+
 
 ## Basic use
-
 ### Define a new use-case: inherit FlowSolver abstract class
 The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
 
