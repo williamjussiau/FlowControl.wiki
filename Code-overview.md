@@ -1,3 +1,7 @@
+## Convention
+Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
+
+
 ## Basic use
 
 ### Define a new use-case: inherit FlowSolver abstract class
@@ -78,13 +82,21 @@ Timeline of function calls at ```__init__``` for example.
 
 #### Initial guess for base flow computation
 + good practice is to do Picard iterations, then Newton
+```py
+_default_steady_state_initial_guess(self) -> dolfin.UserExpression
+```
 
 #### Initial perturbation of initial state
+```py
+_default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius: float = 1.0) -> dolfin.Function
+```
 
 #### FlowSolverParameters
 user_data: dict
 
 #### Inlet flow profile
+
+#### FlowField, FlowFieldCollection, self.fields
 
 ### Actuators
 #### Principle
