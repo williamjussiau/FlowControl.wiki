@@ -18,6 +18,16 @@ The simulation revolves around the abstract class ```FlowSolver``` that implemen
     def _make_boundaries(self) -> pd.DataFrame:
         pass
 ```
+
+The expected pandas.DataFrame has the following simple structure:
+```py
+boundaries_as_df = pandas.DataFrame(
+    index=boundaries_names_as_list: list[str], 
+    data={"subdomain": subdomains_as_list: list[dolfin.SubDomain]}
+)
+```
+
+
 2. ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dictionary.
 ``` py
     @abstractmethod
