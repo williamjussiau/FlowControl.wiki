@@ -34,9 +34,6 @@ For the two aforementioned examples, these methods are reimplemented in the clas
 ### Attach ```Sensor```s and ```Actuator```s to an instance of a ```FlowSolver``` subclass
 In order to perform sensing and actuation (in order to close the loop), dedicated classes ```Sensor``` and ```Actuator``` are proposed. They are not aimed at being instantiated, but rather inherited.
 
-* ```Sensor``` is an abstract class that provides a method ```eval(self, up: dolfin.Function) -> float```. Classes ```SensorPoint``` (point probe) and ```SensorIntegral``` (integration on a subdomain) are examples of subclasses that implement the ```eval``` method.
-* Likewise, ```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations.
-
 The sensors and actuators are attached to a FlowSolver object as a list, embedded in the ```ParamControl``` object. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
 By attaching several sensors or actuators, it is possible to use Multiple-Input, Multiple-Output controllers in the loop.
 
@@ -80,6 +77,7 @@ See examples for a more detailed description.
 ## More details
 
 ### Initializations in general
+
 #### Mesh
 Mesh as ```xdmf```.
 User is responsible for mesh coherence with respect to boundary conditions.
@@ -91,33 +89,34 @@ Timeline of function calls at ```__init__``` for example.
 #### Initialize time-stepping
 initialize_time_stepping -> functions with two different ways, whether Tstart=0 (start from ic) or not (restart)
 
-Perturbation of initial state
+Perturbation of initial state:
 ```py
 _default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius: float = 1.0) -> dolfin.Function
 ```
 
-### Base flow computation
+#### Base flow computation
 Good practice is to do Picard iterations, then Newton
 
+Initial guess for Picard (and/or Newton as well? TBC):
 ```py
 _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 ```
 
-
-
-
-
 #### Inlet flow profile
+By default uniform u=1, can be changed in ```make_BCs```. The perturbation bc is still 0 on the inlet.
 
 #### FlowField, FlowFieldCollection, self.fields
+Utility class to gather fields (velocity, pressure and mixed)
+
+
 
 ### Actuators
 #### Principle
-#### Defining new actuators
-#### Types of actuators
-Their contribution does not go into the same function: 
-* FORCE is seamless
-* BC goes somewhere in _make_bcs() and should be handled by the user. An example can be found in ```examples/cylinder/cylinderflowsolver.py``` in ```_make_bcs()```, as follows:
+```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations.
+
+Actuator can be FORCE or BC
+* FORCE: included in momentum equation (automatic in code)
+* BC: included in boundary conditions (by user) in _make_bcs() and should be handled by the user. An example can be found in ```examples/cylinder/cylinderflowsolver.py```:
 ```py
 def _make_bcs(self):
     ...
@@ -135,8 +134,20 @@ def _make_bcs(self):
     return BoundaryConditions(bcu=bcu, bcp=[])
 ```
 
+Actuators need to be loaded after the FlowSolver is instantiated (analytic Expression is projected onto FEM), which is handled by the code 
+
+
+#### Defining new actuators
+Define a subclass with a dedidacted expression. Be careful to include a u_ctrl field in the Expression.
+
+
 ### Sensors
 #### Principle
+```Sensor``` is an abstract class that provides a method ```eval(self, up: dolfin.Function) -> float```. Classes ```SensorPoint``` (point probe) and ```SensorIntegral``` (integration on a subdomain) are examples of subclasses that implement the ```eval``` method.
+
+The evaluation of sensors is handled by ```FlowSolver``` in the ```step``` method.
+
+
 #### Defining new sensors
 User is responsible for parallel execution when implementing new sensors.
 
