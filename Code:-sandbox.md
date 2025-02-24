@@ -2,14 +2,14 @@ Page with all code information, that will be split later into 3 pages
 
 Under construction
 
-# Code: basic use
-
 ## Convention
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
 
+# Code: basic use
+
 ## Basic use
-### Define a new use-case: inherit FlowSolver abstract class
+### Choose a use-case: inherit the FlowSolver abstract class
 The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
 
 1. ```_make_boundaries``` provides a definition and naming of the boundaries of the mesh in a pandas DataFrame.
@@ -25,35 +25,41 @@ The simulation revolves around the abstract class ```FlowSolver``` that implemen
         pass
 ```
 
-For the two aforementioned examples, these methods are reimplemented in the classes ```CylinderFlowSolver``` and ```CavityFlowSolver``` that inherit from ```FlowSolver```.
+We give two examples with the code (the flow past a cylinder, and the flow over an open cavity) that inherit from ```FlowSolver```: they are respectively ```CylinderFlowSolver``` and ```CavityFlowSolver```.
 
-```You also need to be able to provide a mesh that is consistent with your definition of boundaries```
+For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
 
 
 
-### Attach ```Sensor```s and ```Actuator```s to an instance of a ```FlowSolver``` subclass
-In order to perform sensing and actuation (in order to close the loop), dedicated classes ```Sensor``` and ```Actuator``` are proposed. They are not aimed at being instantiated, but rather inherited.
+### Attach sensors and actuators to an instance of a FlowSolver subclass
+In order to perform sensing and actuation (with the objective to close the loop), two dedicated abstract classes are proposed: ```Sensor``` and ```Actuator```. Both these classes implement behaviors common to all sensors or actuators. They are not aimed at being instantiated, but rather inherited.
 
-The sensors and actuators are attached to a FlowSolver object as a list, embedded in the ```ParamControl``` object. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
-By attaching several sensors or actuators, it is possible to use Multiple-Input, Multiple-Output controllers in the loop.
+The sensors and actuators are attached to a ```FlowSolver``` object as a list, embedded in a ```ParamControl``` object. By attaching several sensors or actuators, it is possible to generate Multiple-Input, Multiple-Output configurations for control. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
 
-In the example below (for the cylinder use-case), we are creating an actuator acting on boundary conditions and three point probes at different locations. They are gathered in a ```ParamControl``` object, which is passed as an argument when creating a ```CylinderFlowSolver```. 
-``` py
-# Actuator
-actuator_bc = ActuatorBCParabolicV(angular_size_deg=10)
+For the cylinder case, we give an example below. We create two actuators forcing boundary conditions (on the top and bottom poles of the cylinder, respectively), and three point probes at different locations in the wake. They are gathered in a ```ParamControl``` object, which is passed as an argument to initialize a ```CylinderFlowSolver```. 
+```py
+# Actuators
+actuator_bc_1 = ActuatorBCParabolicV(angular_size_deg=10)
+actuator_bc_2 = ActuatorBCParabolicV(angular_size_deg=10)
 # Sensors
 sensor_feedback = SensorPoint(sensor_type=SENSOR_TYPE.V, position=np.array([3, 0]))
 sensor_perf_1 = SensorPoint(sensor_type=SENSOR_TYPE.V, position=np.array([3.1, 1]))
-sensor_perf_2 = SensorPoint(sensor_type=SENSOR_TYPE.V, position=np.array([3.1, -1.3]))
+sensor_perf_2 = SensorPoint(sensor_type=SENSOR_TYPE.V, position=np.array([3.1, -1]))
 # Gather actuators and sensors in ParamControl object
-params_control = ParamControl(
+params_control = flowsolverparameters.ParamControl(
     sensor_list=[sensor_feedback, sensor_perf_1, sensor_perf_2],
-    actuator_list=[actuator_bc],
+    actuator_list=[actuator_bc_1, actuator_bc_2],
 )
 ```
 
-### Run a closed-loop simulation
-Once a use-case has been defined by implementing the corresponding class, the basic feedback syntax has the following philosophy:
+### Run a (closed-loop) simulation
+Once a use-case is defined by implementing the corresponding class inheriting ```FlowSolver```, the basic feedback syntax has the following philosophy:
+* The ```FlowSolver``` subclass is instantiated with user-defined parameters
+* The base flow (stationary solution) is computed first
+* The object is prepared for time-stepping (e.g. we define operators, solvers, numerical schemes)
+* (Optional) A ```Controller``` is synthesized or read from a file
+* The time loop handles the rest: iterate the ```FlowSolver.step(u)``` method, providing the vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
+
 ``` py
 # Instantiate and initialize FlowSolver object
 fs = CylinderFlowSolver(...)
