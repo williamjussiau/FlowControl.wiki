@@ -17,7 +17,7 @@ Ve = dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)
 Pe = dolfin.FiniteElement("CG", self.mesh.ufl_cell(), 1)
 ```
 
-The function spaces containing these elements are respectively ```V, P``` (registered as is, as object attributes). There is an additional attribute for the function space ```W```, which is the concatenation of the two former.
+These elements and their function spaces are created in the ```_make_function_spaces()``` method. The function spaces are respectively ```V, P``` (registered as object attributes), and ```W``` which is the concatenation of the two former.
 
 
 ## Discretization in time
