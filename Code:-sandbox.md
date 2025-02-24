@@ -250,6 +250,7 @@ One can readily define a new actuator by inheriting the base class ```Actuator``
 
 
 1. Principle
+
 ```Sensor``` is an abstract class that gathers a behavior common to all sensors: it exhibits an abstract method ```eval(self, up: dolfin.Function) -> float``` to evaluate the measurement on a mixed-field ```(u,p)```. 
 
 The ```Sensor``` abstract class is expecte to be inherited by specific kinds of sensors. For example, the classes ```SensorPoint``` (point probe) and ```SensorHorizontalWallShear``` (integration on a subdomain) are subclasses that implement the ```Sensor.eval()``` abstract method. 
