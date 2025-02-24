@@ -139,11 +139,11 @@ Actuators need to be loaded after the FlowSolver is instantiated (analytic Expre
 #### Examples of actuators
 * ```ActuatorBCParabolicV```: boundary condition actuator, 2nd component on velocity has parabolic profile
 
-Mathematical expression:
+_Mathematical expression:_
 
 $${v_{act}}({x}, t) =  -  \dfrac{(x_1-l)(x_1+l)}{l^2} u(t)$$, with $l = \frac{1}{2} D  \sin  \left( \frac{\delta}{2} \right)$ and $\delta$ is the tunable actuator opening in degrees.
 
-FEniCS syntax:
+_FEniCS syntax:_
 ```py
     def load_expression(self, flowsolver):
         L = (
@@ -168,11 +168,11 @@ FEniCS syntax:
 
 * ```ActuatorForceGaussianV```: force actuator, gaussian-shaped on the 2nd component of velocity
 
-Mathematical expression:
+_Mathematical expression:_
 
 $$B({x})u(t)=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(x_2 - x_2^0\right)^2}{2\sigma_0^2}  \right)\right]^T u(t)$$ with $\eta$ such that $\int_\Omega B({x})^T B({x}) d\Omega = 1$.
 
-FEniCS syntax:
+_FEniCS syntax:_
 ```py
     def load_expression(self, flowsolver):
         expression = dolfin.Expression(
