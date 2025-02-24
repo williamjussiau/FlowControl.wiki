@@ -144,9 +144,10 @@ Utility class to gather fields (velocity, pressure and mixed)
 
 ---
 ### Actuators
+
+
 1. Principle
 ```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` and other parameters. An actuator are passed as a parameter to a ```FlowSolver``` for instantiation, through an ```actuator_list``` in the ```ParamControl``` object. 
-
 
 Actuator have an assigned type, defined as an integer enumeration: ```ACTUATOR_TYPE(IntEnum)```. It may be one of the following:
 * ```ACTUATOR_TYPE.FORCE```: the actuator provides a volumic forcing. Its expression is automatically included in the momentum equation (in variational form).
@@ -169,6 +170,9 @@ def _make_bcs(self):
 ```
 
 The expression of each actuator needs to be loaded after the ```FlowSolver``` is instantiated (the analytic ```dolfin.Expression``` is projected onto the FEM function spaces), which is handled automatically by the code. 
+
+
+
 
 2. Examples of actuators
 * ```ActuatorBCParabolicV```: boundary condition actuator, 2nd component on velocity has parabolic profile
@@ -229,6 +233,7 @@ def load_expression(self, flowsolver):
 ```
 
 
+
 3. Define new actuators
 One can readily define a new actuator by inheriting the base class ```Actuator``` and providing a dedicated expression through the ```load_expression(self, flowsolver)``` method.
 
@@ -239,6 +244,11 @@ One can readily define a new actuator by inheriting the base class ```Actuator``
 
 ---
 ### Sensors
+
+
+
+
+
 1. Principle
 ```Sensor``` is an abstract class that gathers a behavior common to all sensors: it exhibits an abstract method ```eval(self, up: dolfin.Function) -> float``` to evaluate the measurement on a mixed-field ```(u,p)```. 
 
@@ -250,7 +260,11 @@ Some sensors, for example those inheriting from ```SensorIntegral``` (e.g. ```Se
 
 Just like actuators, sensors hold a ```SENSOR_TYPE(IntEnum)```, but it serves a different purpose. The ```SENSOR_TYPE.U, SENSOR_TYPE.V, SENSOR_TYPE.P, SENSOR_TYPE.OTHER``` is merely a shortcut to evaluate point probes on the right component of the field.
 
+
+
+
 2. Examples of sensors
+
 * A simple ```SensorPoint(Sensor)``` has a straightforward definition of its ```eval()``` method: it evaluates the field at the given position (self.position) and on the given component (self.sensor_type):
 
 _Mathematical expression:_ 
@@ -276,7 +290,9 @@ def eval(self, up):
 ```
 
 
+
 3. Define new sensors
+
 New sensors can be defined by inheriting existing classes.
 
 :warning: The user is responsible for the compatibility of their ```Sensor.eval()```code with parallel execution (MPI) of the code.
