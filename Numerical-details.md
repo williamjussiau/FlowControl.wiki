@@ -17,6 +17,9 @@ Ve = dolfin.VectorElement("CG", self.mesh.ufl_cell(), 2)
 Pe = dolfin.FiniteElement("CG", self.mesh.ufl_cell(), 1)
 ```
 
+The function spaces containing these elements are respectively ```V, P``` (registered as is, as object attributes). There is an additional attribute for the function space ```W```, which is the concatenation of the two former.
+
+
 ## Discretization in time
 
 For the time integration, a linear multistep semi-implicit method is used (the nonlinear term is extrapolated with a second-order Adams–Bashforth scheme, while the viscous term is treated implicitly). The variational formulation of the equations for an unactuated flow reads as follows:
