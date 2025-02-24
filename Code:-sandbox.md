@@ -114,11 +114,11 @@ Utility class to gather fields (velocity, pressure and mixed)
 ---
 ### Actuators
 #### Principle
-```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations or in boundary conditions.
+```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` and other parameters. An actuator can be passed as a parameter to a ```FlowSolver``` and the actuator expression is embedded in the variational formulations (automatically) or in the boundary conditions (requires user coding).
 
-Actuator have an assigned type, defined as an integer enumeration: ```ACTUATOR_TYPE(IntEnum)```. ```ACTUATOR_TYPE``` may be:
-* ```ACTUATOR_TYPE.FORCE```: included in momentum equation (automatic in code)
-* ```ACTUATOR_TYPE.BC```: included in boundary conditions (by user) in _make_bcs() and should be handled by the user. An example can be found in ```examples/cylinder/cylinderflowsolver.py```:
+Actuator have an assigned type, defined as an integer enumeration: ```ACTUATOR_TYPE(IntEnum)```. It may be one of the following:
+* ```ACTUATOR_TYPE.FORCE```: the actuator provides a volumic forcing. Its expression is automatically included in the momentum equation (in variational form).
+* ```ACTUATOR_TYPE.BC```: the actuator modifies the boundary conditions dynamically. It should be reflected by the user when overriding ```_make_bcs()```. An example can be found in ```examples/cylinder/cylinderflowsolver.py```:
 ```py
 def _make_bcs(self):
     ...
