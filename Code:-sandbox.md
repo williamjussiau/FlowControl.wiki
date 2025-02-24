@@ -114,7 +114,7 @@ Utility class to gather fields (velocity, pressure and mixed)
 ---
 ### Actuators
 #### Principle
-```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations.
+```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations or in boundary conditions.
 
 Actuator can be FORCE or BC
 * FORCE: included in momentum equation (automatic in code)
