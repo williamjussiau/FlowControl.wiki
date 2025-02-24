@@ -5,6 +5,7 @@ Under construction
 ## Convention
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
+U capital is full field, u small is perturbation field. BC, bc follow the same convention.
 
 # Code: basic use
 
@@ -31,8 +32,16 @@ boundaries_as_df = pandas.DataFrame(
 2. ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dictionary.
 ``` py
     @abstractmethod
-    def _make_bcs(self) -> dict[str, Any]:
+    def _make_bcs(self) -> BoundaryConditions:
         pass
+```
+
+```BoundaryConditions``` is a utility class that contains two list fields: ```bcu``` (velocity boundary conditions for the perturbation field) and ```bcp``` (pressure boundary conditions for the perturbation field). See below:
+```py
+@dataclass
+class BoundaryConditions:
+    bcu: list[dolfin.DirichletBC]
+    bcp: list[dolfin.DirichletBC]
 ```
 
 We give two examples with the code (the flow past a cylinder, and the flow over an open cavity) that inherit from ```FlowSolver```: they are respectively ```CylinderFlowSolver``` and ```CavityFlowSolver```.
