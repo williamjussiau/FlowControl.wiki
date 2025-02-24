@@ -1,7 +1,7 @@
 * [Home](https://github.com/williamjussiau/FlowControl/wiki)
 * [Getting started](https://github.com/williamjussiau/FlowControl/wiki/Getting-Started)
 * [Code: basics](https://github.com/williamjussiau/FlowControl/wiki/Code:-basics)
-* [Code: additional information](https://github.com/williamjussiau/FlowControl/wiki/Code:-advanced)
+* [Code: advanced](https://github.com/williamjussiau/FlowControl/wiki/Code:-advanced)
 * [Code: utility](https://github.com/williamjussiau/FlowControl/wiki/Code:-utility)
 * [Numerical details](https://github.com/williamjussiau/FlowControl/wiki/Numerical-details)
 * [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)
