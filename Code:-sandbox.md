@@ -257,9 +257,11 @@ New sensors can be defined by inheriting existing classes.
 :warning: The user is responsible for the compatibility of their ```Sensor.eval()```code with parallel execution (MPI) of the code.
 
 
+---
 ### Saving files
 #### save every
 
+---
 ### Controller
 #### What is this class
 ```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
