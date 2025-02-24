@@ -104,7 +104,13 @@ The simulation should run seamlessly while providing information on the computed
 
 ---
 ## More details
-
+---
+---
+---
+---
+---
+---
+---
 ---
 ### Initializations in general
 
@@ -142,6 +148,13 @@ By default uniform u=1, can be changed in ```make_BCs```. The perturbation bc is
 Utility class to gather fields (velocity, pressure and mixed)
 
 
+---
+---
+---
+---
+---
+---
+---
 ---
 ### Actuators
 
@@ -299,6 +312,15 @@ New sensors can be defined by inheriting existing classes.
 :warning: The user is responsible for the compatibility of their ```Sensor.eval()```code with parallel execution (MPI) of the code.
 
 
+
+
+---
+---
+---
+---
+---
+---
+---
 ---
 ### Saving files
 #### save every
@@ -313,6 +335,13 @@ Wrapper around ```control.StateSpace.forced_response```
 
 
 
+---
+---
+---
+---
+---
+---
+---
 ---
 ---
 
