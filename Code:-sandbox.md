@@ -198,7 +198,7 @@ def load_expression(self, flowsolver):
 
 
 #### Defining new actuators
-Define a subclass with a dedidacted expression. 
+One can readily define a new actuator by inheriting the base class ```Actuator``` and providing a dedicated expression through the ```load_expression(self, flowsolver)``` method.
 
 :warning: Do not forget :warning:
 * Include a u_ctrl field in the Expression. Its value should be 0.0 when the method ```load_expression(self, flowsolver)``` exits. Its value may be set to something else in the body of the method (see ```ActuatorForceGaussianV```),
