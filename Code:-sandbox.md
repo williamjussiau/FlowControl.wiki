@@ -29,6 +29,9 @@ boundaries_as_df = pandas.DataFrame(
 )
 ```
 
+:warning: For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
+
+
 
 * ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dedicated class ```BoundaryConditions``` containing two lists.
 ``` py
@@ -47,7 +50,6 @@ class BoundaryConditions:
 
 We give two examples with the code (the flow past a cylinder, and the flow over an open cavity) that inherit from ```FlowSolver```: they are respectively ```CylinderFlowSolver``` and ```CavityFlowSolver```.
 
-:warning: For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
 
 
 
