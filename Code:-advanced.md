@@ -1,4 +1,4 @@
 Under construction
 
-* Restart (with graph)
+* Restart (show graph)
 * See other bullet points in Home
