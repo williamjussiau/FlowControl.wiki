@@ -87,6 +87,8 @@ User is responsible for mesh coherence with respect to boundary conditions.
 Make all parameter structures from ```flowsolverparameters.py```
 Timeline of function calls at ```__init__``` for example.
 
+All fields of a FlowSolver
+
 #### Initialize time-stepping
 initialize_time_stepping -> functions with two different ways, whether Tstart=0 (start from ic) or not (restart)
 
