@@ -199,8 +199,8 @@ _FEniCS syntax:_
 Define a subclass with a dedidacted expression. 
 
 Do not forget:
-* Include a u_ctrl field in the Expression
-* Assign self.expression = expression
+* Include a u_ctrl field in the Expression, initialized as 0.0 except if its value is needed for computations (see ```ActuatorForceGaussianV```)
+* Assign self.expression = expression at the end of ```def load_expression(self, flowsolver)```
 
 
 ### Sensors
