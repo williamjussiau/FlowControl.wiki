@@ -2,7 +2,7 @@ Page with all code information, that will be split later into 3 pages
 
 Under construction
 
-## Conventions
+## Conventions in the code
 * Before every method name, the ```_``` prefix is used whenever the method is not intended to be used outside of the body of the class.
 * ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation field $u'(x,t)$ (see [[Numerical details]]). For boundary conditions, ```BC, bc``` follow the same convention.
 
