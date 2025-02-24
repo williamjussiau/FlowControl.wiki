@@ -3,9 +3,8 @@ Page with all code information, that will be split later into 3 pages
 Under construction
 
 ## Conventions
-Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
-
-U capital is full field, u small is perturbation field (see [[Numerical details]]). BC, bc follow the same convention.
+* Before every method name, the ```_``` prefix is used whenever the method is not intended to be used outside of the body of the class.
+* ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation field $u'(x,t)$ (see [[Numerical details]]). For boundary conditions, ```BC, bc``` follow the same convention.
 
 
 # Code: basic use
@@ -147,11 +146,12 @@ Utility class to gather fields (velocity, pressure and mixed)
 ---
 ### Actuators
 #### Principle
-```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` and other parameters. An actuator can be passed as a parameter to a ```FlowSolver``` and the actuator expression is embedded in the variational formulations (automatically) or in the boundary conditions (requires user coding).
+```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` and other parameters. An actuator are passed as a parameter to a ```FlowSolver``` for instantiation, through an ```actuator_list``` in the ```ParamControl``` object. 
+
 
 Actuator have an assigned type, defined as an integer enumeration: ```ACTUATOR_TYPE(IntEnum)```. It may be one of the following:
 * ```ACTUATOR_TYPE.FORCE```: the actuator provides a volumic forcing. Its expression is automatically included in the momentum equation (in variational form).
-* ```ACTUATOR_TYPE.BC```: the actuator modifies the boundary conditions dynamically. It should be reflected by the user when overriding ```_make_bcs()```. An example can be found in ```examples/cylinder/cylinderflowsolver.py```:
+* ```ACTUATOR_TYPE.BC```: the actuator modifies the boundary conditions dynamically. It should be reflected by the user when overriding ```_make_boundaries(), _make_bcs()```. An example can be found in ```examples/cylinder/cylinderflowsolver.py```:
 ```py
 def _make_bcs(self):
     ...
@@ -169,7 +169,7 @@ def _make_bcs(self):
     return BoundaryConditions(bcu=bcu, bcp=[])
 ```
 
-Actuators need to be loaded after the FlowSolver is instantiated (analytic Expression is projected onto FEM), which is handled by the code 
+The expression of each actuator needs to be loaded after the ```FlowSolver``` is instantiated (the analytic ```dolfin.Expression``` is projected onto the FEM function spaces), which is handled automatically by the code. 
 
 #### Examples of actuators
 * ```ActuatorBCParabolicV```: boundary condition actuator, 2nd component on velocity has parabolic profile
