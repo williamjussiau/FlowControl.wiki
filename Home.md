@@ -1,9 +1,15 @@
 Welcome to the 🌀FlowControl Wiki! [UNDER CONSTRUCTION]
 
 ## Contents of the Wiki
-1. Content under construction
-1. Content under construction
-1. Content under construction
+1. [Home]: homepage of the project
+1. [Getting started]: installation tips
+1. [Code: basics]: basic code description and usage
+1. [Code: additional information]: additional code information and advanced usage 
+1. [Code: utility]: utility functions surrounding code
+1. [Numerical details]: details on the implementation
+1. [Third-party tools]: some third-party tools used for mesh generation and visualization
+1. [Examples]: showcase of two examples
+1. [FAQ]: frequently asked questions and debug ideas
 
 
 ## FlowControl 
