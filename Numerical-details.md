@@ -1,9 +1,9 @@
 ## Perturbation formulation
 
 The equations are implemented using a perturbation formulation: 
-* the field $u(x,t)$ is decomposed as $u(x,t) = U_0(x) + u'(x, t)$,
+* the field $U(x,t)$ is decomposed as $U(x,t) = U_0(x) + u'(x, t)$,
 * $U_0(x)$ is computed first,
-* then, we can compute the time evolution of $u'(x,t)$.
+* then, we can compute the time evolution of $u'(x,t)$ to retrieve the full field $U(x,t)$.
 
 ## Finite Element Method
 
