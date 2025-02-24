@@ -7,7 +7,7 @@ Welcome to the 🌀FlowControl Wiki! [UNDER CONSTRUCTION]
 1. [[Code: advanced]]: additional code information and advanced usage 
 1. [[Code: utility]]: utility functions surrounding code
 1. [[Numerical details]]: details on the implementation
-1. [[Third-party tools]]: some third-party tools used for mesh generation and visualization
+1. [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools): some third-party tools used for mesh generation and visualization
 1. [[Examples]]: showcase of two examples
 1. [[FAQ]]: frequently asked questions and debug ideas
 
