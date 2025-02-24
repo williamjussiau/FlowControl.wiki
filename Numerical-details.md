@@ -5,6 +5,8 @@ The equations are implemented using a perturbation formulation:
 * $U_0(x)$ is computed first,
 * then, we can compute the time evolution of $u'(x,t)$ to retrieve the full field $U(x,t)$.
 
+The same process is done with the pressure fields $P(x,t), P_0(x), p'(x,t)$.
+
 ## Finite Element Method
 
 For discretization in space, the Finite Element Method (FEM) is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure). In the code, the elements are repectively defined as:
