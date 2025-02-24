@@ -136,9 +136,46 @@ def _make_bcs(self):
 
 Actuators need to be loaded after the FlowSolver is instantiated (analytic Expression is projected onto FEM), which is handled by the code 
 
+#### Examples of actuators
+```ActuatorBCParabolicV```: boundary condition actuator, 2nd component on velocity has parabolic profile
+
+
+```ActuatorForceGaussianV```: force actuator, gaussian-shaped on the 2nd component of velocity
+
+In mathematical writing, we have:
+$
+a = 1 
+$
+
+In FEniCS code:
+```py
+    def load_expression(self, flowsolver):
+        expression = dolfin.Expression(
+            [
+                "0",
+                "u_ctrl * eta*exp(-0.5*((x[0]-x10)*(x[0]-x10)+(x[1]-x20)*(x[1]-x20))/(sig*sig))",
+            ],
+            element=flowsolver.V.ufl_element(),
+            eta=1,
+            sig=self.sigma,
+            x10=self.position[0],
+            x20=self.position[1],
+            u_ctrl=1.0,
+        )
+
+        BtB = dolfin.norm(expression, mesh=flowsolver.mesh)
+        expression.eta = 1 / BtB
+        expression.u_ctrl = 0.0
+        self.expression = expression
+```
+
 
 #### Defining new actuators
-Define a subclass with a dedidacted expression. Be careful to include a u_ctrl field in the Expression.
+Define a subclass with a dedidacted expression. 
+
+Do not forget:
+* Include a u_ctrl field in the Expression
+* Assign self.expression = expression
 
 
 ### Sensors
