@@ -2,25 +2,26 @@ Page with all code information, that will be split later into 3 pages
 
 Under construction
 
-## Convention
+## Conventions
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
-U capital is full field, u small is perturbation field. BC, bc follow the same convention.
+U capital is full field, u small is perturbation field (see [[Numerical details]]). BC, bc follow the same convention.
+
 
 # Code: basic use
 
 ## Basic use
-### Choose a use-case: inherit the FlowSolver abstract class
-The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
+### 1️⃣  Choose a use-case: inherit the ```FlowSolver``` abstract class
+The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading the mesh, defining the function spaces & trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting fields and timeseries. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
 
-1. ```_make_boundaries``` provides a definition and naming of the boundaries of the mesh in a pandas DataFrame.
+* ```_make_boundaries``` provides a definition and naming of the boundaries of the mesh in a pandas DataFrame.
 ``` py
 @abstractmethod
 def _make_boundaries(self) -> pd.DataFrame:
     pass
 ```
 
-The expected pandas.DataFrame has the following simple structure:
+The expected DataFrame has the following simple structure:
 ```py
 boundaries_as_df = pandas.DataFrame(
     index=boundaries_names_as_list: list[str], 
@@ -29,7 +30,7 @@ boundaries_as_df = pandas.DataFrame(
 ```
 
 
-2. ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dictionary.
+* ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dedicated class ```BoundaryConditions``` containing two lists.
 ``` py
 @abstractmethod
 def _make_bcs(self) -> BoundaryConditions:
@@ -46,11 +47,11 @@ class BoundaryConditions:
 
 We give two examples with the code (the flow past a cylinder, and the flow over an open cavity) that inherit from ```FlowSolver```: they are respectively ```CylinderFlowSolver``` and ```CavityFlowSolver```.
 
-For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
+:warning: For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
 
 
 
-### Attach sensors and actuators to an instance of a FlowSolver subclass
+### 2️⃣  Attach sensors and actuators to an instance of a FlowSolver subclass
 In order to perform sensing and actuation (with the objective to close the loop), two dedicated abstract classes are proposed: ```Sensor``` and ```Actuator```. Both these classes implement behaviors common to all sensors or actuators. They are not aimed at being instantiated, but rather inherited.
 
 The sensors and actuators are attached to a ```FlowSolver``` object as a list, embedded in a ```ParamControl``` object. By attaching several sensors or actuators, it is possible to generate Multiple-Input, Multiple-Output configurations for control. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
@@ -71,13 +72,13 @@ params_control = flowsolverparameters.ParamControl(
 )
 ```
 
-### Run a (closed-loop) simulation
+### 3️⃣  Run a (closed-loop) simulation
 Once a use-case is defined by implementing the corresponding class inheriting ```FlowSolver```, the basic feedback syntax has the following philosophy:
 1. The ```FlowSolver``` subclass is instantiated with user-defined parameters
 1. The base flow (stationary solution) is computed first
 1. The object is prepared for time-stepping (e.g. we define operators, solvers, numerical schemes)
 1. (Optional) A ```Controller``` is synthesized or read from a file
-1. Time loop: iterate the ```FlowSolver.step(u)``` method, providing the vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
+1. Time loop: iterate the ```FlowSolver.step(u)``` method, providing the 1D vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
 
 A draft is given below. See the folder ```examples``` for more descriptive code.
 ``` py
@@ -95,6 +96,8 @@ for _ in range(fs.params_time.num_steps):
     u_ctrl = Kss.step(y=-y_meas[0], dt=fs.params_time.dt)
     y_meas = fs.step(u_ctrl=u_ctrl)
 ```
+
+The simulation should run seamlessly while providing information on the computed fields and potentially exporting information (as ```xdmf``` and ```csv```).
 
 See examples for a more detailed description.
 
@@ -292,4 +295,5 @@ The toolbox provides additional utility related to flow control:
 * Export utils (spy, save)
 * Debug utils (export subdomains)
 * Mpi utils (= shortcuts)
+
 
