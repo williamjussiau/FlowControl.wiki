@@ -28,7 +28,7 @@ boundaries_as_df = pandas.DataFrame(
 )
 ```
 
-:warning: For each use-case, the user is expected to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
+:warning: For each new use-case, the user is expected to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
 
 
 
