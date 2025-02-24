@@ -15,9 +15,9 @@ The simulation revolves around the abstract class ```FlowSolver``` that implemen
 
 1. ```_make_boundaries``` provides a definition and naming of the boundaries of the mesh in a pandas DataFrame.
 ``` py
-    @abstractmethod
-    def _make_boundaries(self) -> pd.DataFrame:
-        pass
+@abstractmethod
+def _make_boundaries(self) -> pd.DataFrame:
+    pass
 ```
 
 The expected pandas.DataFrame has the following simple structure:
@@ -31,9 +31,9 @@ boundaries_as_df = pandas.DataFrame(
 
 2. ```_make_bcs``` provides a description of the boundary conditions on the boundaries defined above, in a dictionary.
 ``` py
-    @abstractmethod
-    def _make_bcs(self) -> BoundaryConditions:
-        pass
+@abstractmethod
+def _make_bcs(self) -> BoundaryConditions:
+    pass
 ```
 
 ```BoundaryConditions``` is a utility class that contains two list fields: ```bcu``` (velocity boundary conditions for the perturbation field) and ```bcp``` (pressure boundary conditions for the perturbation field). See below:
