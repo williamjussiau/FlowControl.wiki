@@ -60,7 +60,7 @@ Once a use-case is defined by implementing the corresponding class inheriting ``
 1. (Optional) A ```Controller``` is synthesized or read from a file
 1. Time loop: iterate the ```FlowSolver.step(u)``` method, providing the vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
 
-A draft is given below. See the folder ```examples``` for more descriptive examples.
+A draft is given below. See the folder ```examples``` for more descriptive code.
 ``` py
 # Instantiate and initialize FlowSolver object
 fs = CylinderFlowSolver(...)
