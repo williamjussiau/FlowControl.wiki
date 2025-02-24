@@ -1,5 +1,8 @@
-page with all code information, that will be split later into 3 pages
+Page with all code information, that will be split later into 3 pages
 
+Under construction
+
+# Code: basic use
 
 ## Convention
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
@@ -150,7 +153,11 @@ Wrapper around ```control.StateSpace.forced_response```
 
 ---
 ---
-Under construction
+
+# Code: advanced use
+
+
+
 
 * Restart (show graph)
 * See other bullet points in Home
@@ -171,7 +178,9 @@ The toolbox provides additional utility related to flow control:
 ---
 ---
 
-Under construction
+# Code: utility
+
+
 
 * Operator computation
 * Frequency response computation
