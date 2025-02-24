@@ -54,11 +54,11 @@ params_control = flowsolverparameters.ParamControl(
 
 ### Run a (closed-loop) simulation
 Once a use-case is defined by implementing the corresponding class inheriting ```FlowSolver```, the basic feedback syntax has the following philosophy:
-* The ```FlowSolver``` subclass is instantiated with user-defined parameters
-* The base flow (stationary solution) is computed first
-* The object is prepared for time-stepping (e.g. we define operators, solvers, numerical schemes)
-* (Optional) A ```Controller``` is synthesized or read from a file
-* The time loop handles the rest: iterate the ```FlowSolver.step(u)``` method, providing the vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
+1. The ```FlowSolver``` subclass is instantiated with user-defined parameters
+1. The base flow (stationary solution) is computed first
+1. The object is prepared for time-stepping (e.g. we define operators, solvers, numerical schemes)
+1. (Optional) A ```Controller``` is synthesized or read from a file
+1. Time loop: iterate the ```FlowSolver.step(u)``` method, providing the vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
 
 ``` py
 # Instantiate and initialize FlowSolver object
