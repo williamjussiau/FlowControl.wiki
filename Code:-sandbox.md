@@ -73,9 +73,10 @@ for _ in range(fs.params_time.num_steps):
 See examples for a more detailed description.
 
 
-
+---
 ## More details
 
+---
 ### Initializations in general
 
 #### Mesh
@@ -109,7 +110,7 @@ By default uniform u=1, can be changed in ```make_BCs```. The perturbation bc is
 Utility class to gather fields (velocity, pressure and mixed)
 
 
-
+---
 ### Actuators
 #### Principle
 ```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` among other elements, and embeds it in the variational formulations.
@@ -203,6 +204,7 @@ Define a subclass with a dedidacted expression.
 * Assign self.expression = expression at the end of ```def load_expression(self, flowsolver)```.
 
 
+---
 ### Sensors
 #### Principle
 ```Sensor``` is an abstract class that provides a method ```eval(self, up: dolfin.Function) -> float```. Classes ```SensorPoint``` (point probe) and ```SensorIntegral``` (integration on a subdomain) are examples of subclasses that implement the ```eval``` method.
