@@ -7,6 +7,8 @@ The equations are implemented using a perturbation formulation:
 
 The same process is done with the pressure fields $P(x,t), P_0(x), p'(x,t)$.
 
+In the code, ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation field $u'(x,t)$. For boundary conditions, ```BC, bc``` follow the same convention.
+
 ## Finite Element Method
 
 For discretization in space, the Finite Element Method (FEM) is used, using default continuous Galerkin elements of order 2 (for each component of the velocity) and 1 (for the scalar pressure). In the code, the elements are repectively defined as:
