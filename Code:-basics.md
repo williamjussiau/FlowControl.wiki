@@ -1,9 +1,7 @@
 ## Convention
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
-User is responsible for parallel execution when implementing new sensors.
 
-User is responsible for mesh coherence with respect to boundary conditions.
 
 
 
@@ -79,6 +77,10 @@ See examples for a more detailed description.
 ## More details
 
 ### Initializations in general
+#### Mesh
+Mesh as ```xdmf```.
+User is responsible for mesh coherence with respect to boundary conditions.
+
 #### Initialization of a FlowSolver
 Timeline of function calls at ```__init__``` for example.
 
@@ -129,6 +131,7 @@ def _make_bcs(self):
 ### Sensors
 #### Principle
 #### Defining new sensors
+User is responsible for parallel execution when implementing new sensors.
 
 ### Saving files
 #### save every
