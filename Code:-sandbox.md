@@ -142,35 +142,11 @@ Actuators need to be loaded after the FlowSolver is instantiated (analytic Expre
 
 ```ActuatorForceGaussianV```: force actuator, gaussian-shaped on the 2nd component of velocity
 
-|----------|:-------------:|
-| Math |  $$B({x})=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(x_2 - x_2^0\right)^2}{2\sigma_0^2}  \right), 0 \right]^T$$ |
-| FEniCS |    ```py
-    def load_expression(self, flowsolver):
-        expression = dolfin.Expression(
-            [
-                "0",
-                "u_ctrl * eta*exp(-0.5*((x[0]-x10)*(x[0]-x10)+(x[1]-x20)*(x[1]-x20))/(sig*sig))",
-            ],
-            element=flowsolver.V.ufl_element(),
-            eta=1,
-            sig=self.sigma,
-            x10=self.position[0],
-            x20=self.position[1],
-            u_ctrl=1.0,
-        )
-
-        BtB = dolfin.norm(expression, mesh=flowsolver.mesh)
-        expression.eta = 1 / BtB
-        expression.u_ctrl = 0.0
-        self.expression = expression
-```   |
-
-
-In mathematical writing, we have:
+Mathematical expression:
 $$B({x})=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(x_2 - x_2^0\right)^2}{2\sigma_0^2}  \right), 0 \right]^T$$
 The amplitude $\eta\approx 8.25$ is chosen such that $\int_\Omega B({x})^T B({x}) d\Omega = 1$.
 
-In FEniCS syntax:
+FEniCS syntax:
 ```py
     def load_expression(self, flowsolver):
         expression = dolfin.Expression(
