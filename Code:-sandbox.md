@@ -98,10 +98,11 @@ _default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius
 #### Base flow computation
 Good practice is to do Picard iterations, then Newton
 
-Initial guess for Picard (and/or Newton as well? TBC):
+Initial guess for Picard only:
 ```py
 _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 ```
+
 
 #### Inlet flow profile
 By default uniform u=1, can be changed in ```make_BCs```. The perturbation bc is still 0 on the inlet.
