@@ -29,7 +29,7 @@ F = dot((3 * u - 4 * u_n + u_nn) / (2 * dt), v) * dx
     - div(u) * q * dx
 ```
 
-When one or several actuators are used, an additional term ```-dot(f, v) * dx``` is appended to the variational form, where ```f``` contains all the *volumic force* actuators contributions.
+When one or several actuators are used, an additional term ```-dot(f, v) * dx``` is appended to the variational form, where ```f``` contains all the *volumic force* actuators contributions (i.e. ```Actuator```s with the type ```ACTUATOR_TYPE.FORCE```).
 
 
 ## How to modify numerical schemes?
