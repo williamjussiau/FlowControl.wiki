@@ -198,7 +198,7 @@ _FEniCS syntax:_
 #### Defining new actuators
 Define a subclass with a dedidacted expression. 
 
-Do not forget:
+:warning: Do not forget :warning:
 * Include a u_ctrl field in the Expression, initialized as 0.0 except if its value is needed for computations (see ```ActuatorForceGaussianV```)
 * Assign self.expression = expression at the end of ```def load_expression(self, flowsolver)```
 
