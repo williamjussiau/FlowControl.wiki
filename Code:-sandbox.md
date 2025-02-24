@@ -170,7 +170,7 @@ def _make_bcs(self):
 
 The expression of each actuator needs to be loaded after the ```FlowSolver``` is instantiated (the analytic ```dolfin.Expression``` is projected onto the FEM function spaces), which is handled automatically by the code. 
 
-1. Examples of actuators
+2. Examples of actuators
 * ```ActuatorBCParabolicV```: boundary condition actuator, 2nd component on velocity has parabolic profile
 
 _Mathematical expression:_
@@ -229,7 +229,7 @@ def load_expression(self, flowsolver):
 ```
 
 
-1. Define new actuators
+3. Define new actuators
 One can readily define a new actuator by inheriting the base class ```Actuator``` and providing a dedicated expression through the ```load_expression(self, flowsolver)``` method.
 
 :warning: Do not forget
@@ -250,21 +250,21 @@ Some sensors, for example those inheriting from ```SensorIntegral``` (e.g. ```Se
 
 Just like actuators, sensors hold a ```SENSOR_TYPE(IntEnum)```, but it serves a different purpose. The ```SENSOR_TYPE.U, SENSOR_TYPE.V, SENSOR_TYPE.P, SENSOR_TYPE.OTHER``` is merely a shortcut to evaluate point probes on the right component of the field.
 
-1. Examples of sensors
-A simple ```SensorPoint(Sensor)``` has a straightforward definition of its ```eval()``` method: it evaluates the field at the given position (self.position) and on the given component (self.sensor_type):
+2. Examples of sensors
+* A simple ```SensorPoint(Sensor)``` has a straightforward definition of its ```eval()``` method: it evaluates the field at the given position (self.position) and on the given component (self.sensor_type):
 ```py
 def eval(self, up):
     return up(self.position[0], self.position[1])[self.sensor_type]
 ```
 
-For a ```SensorHorizontalWallShear(SensorIntegral)``` (where ```SensorIntegral``` inherits directly from ```Sensor```), the definition of the ```eval()``` method is more complex. First of all, the ```load()``` function defines a subdomain of integration with a given ```index: int``` and an associated ```ds: dolfin.Measure```. The ```eval()``` method integrates (```assemble```) on the sensor subdomain (```self.ds(int(self.sensor_index))```) the quantity $\frac{\partial u_1}{\partial x_2}$, written in FEniCS as:
+* For a ```SensorHorizontalWallShear(SensorIntegral)``` (where ```SensorIntegral``` inherits directly from ```Sensor```), the definition of the ```eval()``` method is more complex. First of all, the ```load()``` function defines a subdomain of integration with a given ```index: int``` and an associated ```ds: dolfin.Measure```. The ```eval()``` method integrates (```assemble```) on the sensor subdomain (```self.ds(int(self.sensor_index))```) the quantity $\frac{\partial u_1}{\partial x_2}$, written in FEniCS as:
 ```py
 def eval(self, up):
     return dolfin.assemble(up.dx(1)[0] * self.ds(int(self.sensor_index)))
 ```
 
 
-1. Define new sensors
+3. Define new sensors
 New sensors can be defined by inheriting existing classes.
 
 :warning: The user is responsible for the compatibility of their ```Sensor.eval()```code with parallel execution (MPI) of the code.
