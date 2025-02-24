@@ -283,7 +283,7 @@ Just like actuators, sensors hold a ```SENSOR_TYPE(IntEnum)```, but it serves a 
 
 _Mathematical expression:_ 
 
-$y(t) = u(x_s, t)$ or $y(t) = v(x_s, t)$ or $y(t) = p(x_s, t)$ where $x_s$ is the sensor location.
+$y(t) = u_1(x_s, t)$ or $y(t) = u_2(x_s, t)$ or $y(t) = p(x_s, t)$ where $x_s$ is the sensor location.
 
 _FEniCS syntax:_
 ```py
@@ -291,11 +291,11 @@ def eval(self, up):
     return up(self.position[0], self.position[1])[self.sensor_type]
 ```
 
-* For a ```SensorHorizontalWallShear(SensorIntegral)``` (where ```SensorIntegral``` inherits directly from ```Sensor```), the definition of the ```eval()``` method is more complex. First of all, the ```load()``` function defines a subdomain of integration with a given ```index: int``` and an associated ```ds: dolfin.Measure```. The ```eval()``` method integrates (```assemble```) on the sensor subdomain (```self.ds(int(self.sensor_index))```) the quantity $\frac{\partial u}{\partial x_2}$.
+* For a ```SensorHorizontalWallShear(SensorIntegral)``` (where ```SensorIntegral``` inherits directly from ```Sensor```), the definition of the ```eval()``` method is more complex. First of all, the ```load()``` function defines a subdomain of integration with a given ```index: int``` and an associated ```ds: dolfin.Measure```. The ```eval()``` method integrates (```assemble```) on the sensor subdomain (```self.ds(int(self.sensor_index))```) the quantity $\frac{\partial u_1}{\partial x_2}$.
 
 _Mathematical expression:_
 
-$y(t) = \int_{x \in S} \frac{\partial u}{\partial x_2} dx$
+$y(t) = \int_{x \in S} \frac{\partial u_1}{\partial x_2} dx$
 
 _FEniCS syntax:_
 ```py
