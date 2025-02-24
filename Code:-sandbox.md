@@ -8,9 +8,6 @@ Under construction
 Use of the ```_```prefix for methods that are not intended to be used outside of the body of a class.
 
 
-
-
-
 ## Basic use
 ### Define a new use-case: inherit FlowSolver abstract class
 The simulation revolves around the abstract class ```FlowSolver``` that implements core features such as loading mesh, defining function spaces, trial/test functions, variational formulations, numerical schemes and solvers, handling the time-stepping and exporting information. The class is abstract as it does not implement a simulation case _per se_, but only provides utility for doing so. It features two abstract methods, that are redefined for each use-case:
@@ -88,23 +85,27 @@ Mesh as ```xdmf```.
 User is responsible for mesh coherence with respect to boundary conditions.
 
 #### Initialization of a FlowSolver
+Make all parameter structures from ```flowsolverparameters.py```
 Timeline of function calls at ```__init__``` for example.
 
 #### Initialize time-stepping
+initialize_time_stepping -> functions with two different ways, whether Tstart=0 (start from ic) or not (restart)
 
-#### Initial guess for base flow computation
-+ good practice is to do Picard iterations, then Newton
-```py
-_default_steady_state_initial_guess(self) -> dolfin.UserExpression
-```
-
-#### Perturbation of initial state
+Perturbation of initial state
 ```py
 _default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius: float = 1.0) -> dolfin.Function
 ```
 
-#### FlowSolverParameters
-user_data: dict
+### Base flow computation
+Good practice is to do Picard iterations, then Newton
+
+```py
+_default_steady_state_initial_guess(self) -> dolfin.UserExpression
+```
+
+
+
+
 
 #### Inlet flow profile
 
