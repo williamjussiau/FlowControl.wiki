@@ -143,8 +143,8 @@ Actuators need to be loaded after the FlowSolver is instantiated (analytic Expre
 ```ActuatorForceGaussianV```: force actuator, gaussian-shaped on the 2nd component of velocity
 
 Mathematical expression:
-$$B({x})=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(x_2 - x_2^0\right)^2}{2\sigma_0^2}  \right), 0 \right]^T$$
-The amplitude $\eta\approx 8.25$ is chosen such that $\int_\Omega B({x})^T B({x}) d\Omega = 1$.
+
+$$B({x})=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(x_2 - x_2^0\right)^2}{2\sigma_0^2}  \right)\right]^T$$ with $\eta$ such that $\int_\Omega B({x})^T B({x}) d\Omega = 1$.
 
 FEniCS syntax:
 ```py
