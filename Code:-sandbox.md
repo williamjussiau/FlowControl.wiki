@@ -147,24 +147,24 @@ $${v_{act}}({x}, t) =  -  \dfrac{(x_1-l)(x_1+l)}{l^2} u(t)$$, with $l = \frac{1}
 
 _FEniCS syntax:_
 ```py
-    def load_expression(self, flowsolver):
-        L = (
-            1
-            / 2
-            * flowsolver.params_flow.user_data["D"]
-            * np.sin(1 / 2 * self.angular_size_deg * dolfin.pi / 180)
-        )
-        expression = dolfin.Expression(
-            [
-                "0",
-                "(x[0]>=L || x[0] <=-L) ? 0 : u_ctrl * -1*(x[0]+L)*(x[0]-L) / (L*L)",
-            ],
-            element=flowsolver.V.ufl_element(),
-            L=L,
-            u_ctrl=0.0,
-        )
+def load_expression(self, flowsolver):
+    L = (
+        1
+        / 2
+        * flowsolver.params_flow.user_data["D"]
+        * np.sin(1 / 2 * self.angular_size_deg * dolfin.pi / 180)
+    )
+    expression = dolfin.Expression(
+        [
+            "0",
+            "(x[0]>=L || x[0] <=-L) ? 0 : u_ctrl * -1*(x[0]+L)*(x[0]-L) / (L*L)",
+        ],
+        element=flowsolver.V.ufl_element(),
+        L=L,
+        u_ctrl=0.0,
+    )
 
-        self.expression = expression
+    self.expression = expression
 ```
 
 
@@ -176,24 +176,24 @@ $$B({x})u(t)=\left[ 0, \eta \exp\left( \frac{\left(x_1 - x_1^0\right)^2 + \left(
 
 _FEniCS syntax:_
 ```py
-    def load_expression(self, flowsolver):
-        expression = dolfin.Expression(
-            [
-                "0",
-                "u_ctrl * eta*exp(-0.5*((x[0]-x10)*(x[0]-x10)+(x[1]-x20)*(x[1]-x20))/(sig*sig))",
-            ],
-            element=flowsolver.V.ufl_element(),
-            eta=1,
-            sig=self.sigma,
-            x10=self.position[0],
-            x20=self.position[1],
-            u_ctrl=1.0,
-        )
+def load_expression(self, flowsolver):
+    expression = dolfin.Expression(
+        [
+            "0",
+            "u_ctrl * eta*exp(-0.5*((x[0]-x10)*(x[0]-x10)+(x[1]-x20)*(x[1]-x20))/(sig*sig))",
+        ],
+        element=flowsolver.V.ufl_element(),
+        eta=1,
+        sig=self.sigma,
+        x10=self.position[0],
+        x20=self.position[1],
+        u_ctrl=1.0,
+    )
 
-        BtB = dolfin.norm(expression, mesh=flowsolver.mesh)
-        expression.eta = 1 / BtB
-        expression.u_ctrl = 0.0
-        self.expression = expression
+    BtB = dolfin.norm(expression, mesh=flowsolver.mesh)
+    expression.eta = 1 / BtB
+    expression.u_ctrl = 0.0
+    self.expression = expression
 ```
 
 
