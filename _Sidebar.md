@@ -4,6 +4,6 @@
 * [Code: additional information](https://github.com/williamjussiau/FlowControl/wiki/Code:-advanced)
 * [Code: utility](https://github.com/williamjussiau/FlowControl/wiki/Code:-utility)
 * [Numerical details](https://github.com/williamjussiau/FlowControl/wiki/Numerical-details)
-* [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third-party-tools)
+* [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)
 * [Examples](https://github.com/williamjussiau/FlowControl/wiki/Examples)
 * [FAQ](https://github.com/williamjussiau/FlowControl/wiki/FAQ)
