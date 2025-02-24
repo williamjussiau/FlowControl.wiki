@@ -28,7 +28,7 @@ boundaries_as_df = pandas.DataFrame(
 )
 ```
 
-:warning: For each use-case, the user is expected to be able to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
+:warning: For each use-case, the user is expected to provide a mesh in ```xdmf``` format (see [Third-party tools](https://github.com/williamjussiau/FlowControl/wiki/Third%E2%80%90party-tools)), that is compatible with their definition of boundaries.
 
 
 
@@ -52,7 +52,7 @@ We give two examples with the code (the flow past a cylinder, and the flow over 
 
 
 
-### 2️⃣  Attach sensors and actuators to an instance of a FlowSolver subclass
+### 2️⃣  Attach sensors and actuators to an instance of a ```FlowSolver``` subclass
 In order to perform sensing and actuation (with the objective to close the loop), two dedicated abstract classes are proposed: ```Sensor``` and ```Actuator```. Both these classes implement behaviors common to all sensors or actuators. They are not aimed at being instantiated, but rather inherited.
 
 The sensors and actuators are attached to a ```FlowSolver``` object as a list, embedded in a ```ParamControl``` object. By attaching several sensors or actuators, it is possible to generate Multiple-Input, Multiple-Output configurations for control. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
@@ -100,7 +100,6 @@ for _ in range(fs.params_time.num_steps):
 
 The simulation should run seamlessly while providing information on the computed fields and potentially exporting information (as ```xdmf``` and ```csv```).
 
-See examples for a more detailed description.
 
 
 ---
@@ -230,24 +229,33 @@ def load_expression(self, flowsolver):
 ```
 
 
-#### Defining new actuators
+#### Define new actuators
 One can readily define a new actuator by inheriting the base class ```Actuator``` and providing a dedicated expression through the ```load_expression(self, flowsolver)``` method.
 
-:warning: Do not forget :warning:
-* Include a u_ctrl field in the Expression. Its value should be 0.0 when the method ```load_expression(self, flowsolver)``` exits. Its value may be set to something else in the body of the method (see ```ActuatorForceGaussianV```),
+:warning: Do not forget
+* Include a ```u_ctrl``` field in the ```dolfin.Expression```. Its value may be changed in the body of the method (see ```ActuatorForceGaussianV```), but it should be 0.0 when the method ```load_expression(self, flowsolver)``` exits.
 * Assign self.expression = expression at the end of ```def load_expression(self, flowsolver)```.
 
 
 ---
 ### Sensors
 #### Principle
-```Sensor``` is an abstract class that provides a method ```eval(self, up: dolfin.Function) -> float```. Classes ```SensorPoint``` (point probe) and ```SensorIntegral``` (integration on a subdomain) are examples of subclasses that implement the ```eval``` method.
+```Sensor``` is an abstract class that gathers a behavior common to all sensors: it exhibits an abstract method ```eval(self, up: dolfin.Function) -> float``` to evaluate the measurement on command. 
 
-The evaluation of sensors is handled by ```FlowSolver``` in the ```step``` method.
+The ```Sensor``` abstract class is expecte to be inherited by specific kinds of sensors. For example, the classes ```SensorPoint``` (point probe) and ```SensorHorizontalWallShear``` (integration on a subdomain) are subclasses that implement the ```Sensor.eval()``` abstract method. 
+
+The evaluation of sensors is handled automatically by the ```FlowSolver``` in the ```step()``` method.
+
+Some sensors, for example those inheriting from ```SensorIntegral``` (e.g. ```SensorHorizontalWallShear```) need to be loaded in some way (e.g. to define a subdomain of integration). They implement a ```load()``` method that is called by ```FlowSolver``` if the boolean ```Sensor.require_loading``` is set to ```True```.
+
+Just like actuators, sensors hold a ```SENSOR_TYPE(IntEnum)```, but it serves a different purpose. The ```SENSOR_TYPE.U, SENSOR_TYPE.V, SENSOR_TYPE.P, SENSOR_TYPE.OTHER``` is merely a shortcut to evaluate point probes on the right component of the field.
 
 
-#### Defining new sensors
-User is responsible for parallel execution when implementing new sensors.
+#### Define new sensors
+New sensors can be defined by inheriting existing classes.
+
+:warning: The user is responsible for the compatibility of their ```Sensor.eval()```code with parallel execution (MPI) of the code.
+
 
 ### Saving files
 #### save every
