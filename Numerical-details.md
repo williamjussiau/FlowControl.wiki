@@ -42,8 +42,8 @@ When one or several actuators are used, an additional term ```-dot(f, v) * dx```
 To some extent, the toolbox aims at making the equations, numerical integration schemes and solvers replaceable by user-defined ones. For example, one may override the following methods:
 ```py
 _make_varf(self, order: int, **kwargs) -> dolfin.Form
-_make_solver(self, **kwargs) -> Any
-``` 
+_make_solver(self, **kwargs) -> dolfin.KrylovSolver | dolfin.LUSolver
+```
 from the abstract class ```FlowSolver``` to implement new schemes or solvers. 
 
 The FEM elements may be replaced with elements available within FEniCS by overriding:
