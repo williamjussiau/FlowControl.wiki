@@ -7,7 +7,7 @@ The equations are implemented using a perturbation formulation:
 
 The same process is done with the pressure fields $P(x,t), P_0(x), p'(x,t)$.
 
-In the code, ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation field $u'(x,t)$. For boundary conditions, ```BC, bc``` follow the same convention.
+In the code, ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation fields $u'(x,t), p'(x,t)$. For boundary conditions, ```BC, bc``` follow the same convention.
 
 ## Finite Element Method
 
