@@ -105,7 +105,6 @@ The simulation should run seamlessly while providing information on the computed
 ---
 ## More details
 
----
 ### Initializations in general
 
 #### Parameter classes
@@ -188,12 +187,16 @@ In order to split a ```up``` field into the corresponding ```u, p``` fields, the
 In addition, an object ```FlowSolver``` holds a ```FlowFieldCollection``` dataclass to gather all fields into a single structure for easier access. ```FlowFieldCollection``` contains lots of types of fields, among which the base flow, the initial perturbation, the current and previous perturbations... By default, the collection can be accessed through the attribute ```FlowField.fields```.
 
 
+
+
+
+
 ---
 ## Closing the loop: time-stepping, actuation, sensing and controllers
 
 
 ### FlowSolver.step()
-
+FlowSolver as: u -> FlowSolver.step -> y
 
 ### Actuators
 
