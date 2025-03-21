@@ -185,7 +185,7 @@ Utility class to gather fields (velocity, pressure and mixed)
 
 
 ---
-## Actuation and sensing
+## Closing the loop: actuation, sensing and controllers
 ### Actuators
 
 
@@ -282,7 +282,7 @@ One can readily define a new actuator by inheriting the base class ```Actuator``
 
 :warning: Do not forget
 * Include a ```u_ctrl``` field in the ```dolfin.Expression```. Its value may be changed in the body of the method (see ```ActuatorForceGaussianV```), but it should be 0.0 when the method ```load_expression(self, flowsolver)``` exits.
-* Assign self.expression = expression at the end of ```def load_expression(self, flowsolver)```.
+* Assign ```self.expression = expression``` at the end of ```def load_expression(self, flowsolver)```.
 
 
 ---
@@ -351,9 +351,12 @@ New sensors can be defined by inheriting existing classes.
 #### What is this class
 ```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
 
-#### What is ```step```
+## What is ```step```
 Wrapper around ```control.StateSpace.forced_response```
 
+
+---
+## FLowSolver.step()
 
 
 ---
