@@ -376,12 +376,7 @@ Additionally, the class ```Controller``` implements a ```Controller.step(y, dt)`
 * Restart (show graph)
 
 
-## Modify 
-To some extent, it is possible to modify the equations (in variational formulation) and the solvers by overriding some of the following methods:
-```py
-_make_varf
-_make_solver
-```
+
 
 
 
