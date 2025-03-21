@@ -104,13 +104,7 @@ The simulation should run seamlessly while providing information on the computed
 
 ---
 ## More details
----
----
----
----
----
----
----
+
 ---
 ### Initializations in general
 
@@ -191,13 +185,7 @@ Utility class to gather fields (velocity, pressure and mixed)
 
 
 ---
----
----
----
----
----
----
----
+## Actuation and sensing
 ### Actuators
 
 
@@ -356,19 +344,10 @@ New sensors can be defined by inheriting existing classes.
 
 
 
----
----
----
----
----
----
----
----
-### Saving files
-#### save every
+
 
 ---
-### Controller
+## Controller
 #### What is this class
 ```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
 
@@ -378,19 +357,8 @@ Wrapper around ```control.StateSpace.forced_response```
 
 
 ---
----
----
----
----
----
----
----
----
-
-# Code: advanced use
-
-
-
+## Saving files
+#### save every
 
 * Restart (show graph)
 * Modify the equations, the numerical schemes and the solvers used for the time simulation,
