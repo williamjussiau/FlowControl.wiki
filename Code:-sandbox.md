@@ -128,26 +128,47 @@ ParamIC
 ``` 
 All these dataclasses contain parameters used natively by ```FlowSolver```: flow parameters ($Re$...), start time and time step for simulation, save frequency, paths... Some but not all fields have default values, but the instantiation of these parameters is usually straightforward.
 
-In addition, they inherit from the base class ```ParamFlowSolver``` which embeds a dictionary of ```user_data```. This dictionary is intended to be used for data unknown to ```FlowSolver``` (the latter never calls this dictionary), but by its subclasses. In other words, only the user is supposed to call the ```user_data``` field when inheriting from ```FlowSolver```. For example, ```ParamMesh.user_data``` could contain the mesh extent or specific locations used for defining boundaries or boundary conditions.
+In addition, they inherit from the base class ```ParamFlowSolver``` which embeds a dictionary of ```user_data```. This dictionary is intended to be used for data unknown to ```FlowSolver``` (the latter never calls this dictionary), but by its subclasses. In other words, only the user is supposed to call the ```user_data``` field when inheriting from ```FlowSolver```. For example, ```ParamMesh.user_data``` could contain the mesh extent or specific locations used to define boundaries/boundary conditions.
 
 
 #### Mesh
 A mesh should be provided by the user in ```xdmf``` format. It should be compatible with the definition of boundaries and boundary conditions in the ```_make_boundaries, _make_bcs``` methods overriden by the user. The path to the mesh is embedded in the dataclass ```ParamMesh``` as a ```ParamMesh.meshpath: pathlib.Path```.
 
 
-#### Initialization of a FlowSolver
-Make all parameter structures from ```flowsolverparameters.py```
-Timeline of function calls at ```__init__``` for example.
+#### Initialization of a ```FlowSolver```
+In order to instantiate a ```FlowSolver```, all parameters classes should be instantiated (see above) and passed as parameters.
 
-All fields of a FlowSolver
+When instantiating a ```FlowSolver```, the timeline of internal methods called is the following:
+```py
+self.paths = self._define_paths()
+self.mesh = self._make_mesh()
+self.V, self.P, self.W = self._make_function_spaces()
+self.boundaries = self._make_boundaries()  # @abstract
+self._mark_boundaries()
+self._load_actuators()
+self._load_sensors()
+self.bc = self._make_bcs()  # @abstract
+self.BC = self._make_BCs()
+```
+
 
 #### Initialize time-stepping
-initialize_time_stepping -> functions with two different ways, whether Tstart=0 (start from ic) or not (restart)
-
-Perturbation of initial state:
+Before launching a time simulation with a time loop, some operations are performed onto a ```FlowSolver``` object by calling ```FlowSolver.initialize_time_stepping(Tstart, ic)```. This method can work in two distinct ways:
+* If ```Tstart=0```, then the parameter ```ic``` is taken into account. It corresponds to the initial condition of the perturbation field on the base flow. The default perturbation field is defined in the following method:
 ```py
 _default_initial_perturbation(self, xloc: float = 0.0, yloc: float = 0.0, radius: float = 1.0) -> dolfin.Function
 ```
+Its parameters may be tweaked from outside with the ```ParamIC``` dataclass, as follows:
+```py
+params_ic = flowsolverparameters.ParamIC(
+    xloc=2.0, yloc=0.0, radius=0.5, amplitude=1.0
+)
+```
+
+* If ```Tstart!=0```, then the code will try to restart a simulation from a saved file corresponding to the prescribed ```Tstart```. In this case, it is important that the parameter ```ParamRestart``` is set correctly, in order to find the snapshot corresponding to ```Tstart``` (because FEniCS is working with index-based snapshots instead of time-based snapshots, which means a computation is required to retrieve the index from the time instant). More details on the saving system and the restarting procedure are given below, in a dedicated section.
+
+
+
 
 #### Base flow computation
 Good practice is to do Picard iterations, then Newton
@@ -159,7 +180,11 @@ _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 
 
 #### Inlet flow profile
-By default uniform u=1, can be changed in ```make_BCs```. The perturbation bc is still 0 on the inlet.
+By default, the inlet flow profile is uniform, with velocity $(U_\infty, V_\infty) = (Uinf, 0)$ where uinf is ```ParamFlow.uinf```. This default profile may be modified in the method ```make_BCs``` with a ```dolfin.Expression```. 
+
+The perturbation boundary condition on this boundary is always 0 on the inlet.
+
+
 
 #### FlowField, FlowFieldCollection, self.fields
 Utility class to gather fields (velocity, pressure and mixed)
