@@ -174,14 +174,18 @@ _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 
 
 #### Inlet flow profile
-By default, the inlet flow profile is uniform, with velocity $(U_\infty, V_\infty) = (Uinf, 0)$ where uinf is ```ParamFlow.uinf```. This default profile may be modified in the method ```make_BCs``` with a ```dolfin.Expression```. 
+By default, the inlet flow profile is uniform, with velocity $(U_\infty, V_\infty) = (Uinf, 0)$ where Uinf is ```ParamFlow.uinf```. This default profile may be modified in the method ```make_BCs``` with a ```dolfin.Expression```. 
 
-The perturbation boundary condition on this boundary is always 0 on the inlet.
+The perturbation velocity boundary condition on this boundary is always $(0, 0)$.
 
 
 
-#### FlowField, FlowFieldCollection, self.fields
-Utility class to gather fields (velocity, pressure and mixed)
+#### FlowField and FlowFieldCollection
+Some helper classes were defined to embed flow fields more easily, especially because FEniCS might sometimes need the velocity and pressure fields separately, or merged into a single object. The dataclass ```FlowField``` provides this utility: it contains a velocity field ```u```, a pressure field ```p``` and the merged field ```up```, all as ```dolfin.Function```s.
+
+In order to split a ```up``` field into the corresponding ```u, p``` fields, the method ```dolfin.Function.split``` may be used. In order to reverse the operation and merge ```u, p``` into a single field ```up```, the method ```FlowSolver.merge``` is advised.
+
+In addition, an object ```FlowSolver``` holds a ```FlowFieldCollection``` dataclass to gather all fields into a single structure for easier access. ```FlowFieldCollection``` contains lots of types of fields, among which the base flow, the initial perturbation, the current and previous perturbations... By default, the collection can be accessed through the attribute ```FlowField.fields```.
 
 
 ---
