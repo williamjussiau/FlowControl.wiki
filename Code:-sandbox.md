@@ -105,8 +105,9 @@ The simulation should run seamlessly while providing information on the computed
 ---
 # Code: advanced
 
-### Initializations in general
+### Initializations
 
+---
 #### Parameter classes
 A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: 
 ```py
@@ -123,11 +124,12 @@ All these dataclasses contain parameters used natively by ```FlowSolver```: flow
 
 In addition, they inherit from the base class ```ParamFlowSolver``` which embeds a dictionary of ```user_data```. This dictionary is intended to be used for data unknown to ```FlowSolver``` (the latter never calls this dictionary), but by its subclasses. In other words, only the user is supposed to call the ```user_data``` field when inheriting from ```FlowSolver```. For example, ```ParamMesh.user_data``` could contain the mesh extent or specific locations used to define boundaries/boundary conditions.
 
-
+---
 #### Mesh
 A mesh should be provided by the user in ```xdmf``` format. It should be compatible with the definition of boundaries and boundary conditions in the ```_make_boundaries, _make_bcs``` methods overriden by the user. The path to the mesh is embedded in the dataclass ```ParamMesh``` as a ```ParamMesh.meshpath: pathlib.Path```.
 
 
+---
 #### Initialization of a ```FlowSolver```
 In order to instantiate a ```FlowSolver```, all parameters classes should be instantiated (see above) and passed as parameters.
 
@@ -145,6 +147,7 @@ self.BC = self._make_BCs()
 ```
 
 
+---
 #### Initialize time-stepping
 Before launching a time simulation with a time loop, some operations are performed onto a ```FlowSolver``` object by calling ```FlowSolver.initialize_time_stepping(Tstart, ic)```. This method can work in two distinct ways:
 * If ```Tstart=0```, then the parameter ```ic``` is taken into account. It corresponds to the initial condition of the perturbation field on the base flow. The default perturbation field is defined in the following method:
@@ -162,7 +165,7 @@ params_ic = flowsolverparameters.ParamIC(
 
 
 
-
+---
 #### Base flow computation
 Good practice is to do Picard iterations, then Newton
 
@@ -172,13 +175,14 @@ _default_steady_state_initial_guess(self) -> dolfin.UserExpression
 ```
 
 
+---
 #### Inlet flow profile
 By default, the inlet flow profile is uniform, with velocity $(U_\infty, V_\infty) = (Uinf, 0)$ where Uinf is ```ParamFlow.uinf```. This default profile may be modified in the method ```make_BCs``` with a ```dolfin.Expression```. 
 
 The perturbation velocity boundary condition on this boundary is always $(0, 0)$.
 
 
-
+---
 #### FlowField and FlowFieldCollection
 Some helper classes were defined to embed flow fields more easily, especially because FEniCS might sometimes need the velocity and pressure fields separately, or merged into a single object. The dataclass ```FlowField``` provides this utility: it contains a velocity field ```u```, a pressure field ```p``` and the merged field ```up```, all as ```dolfin.Function```s.
 
@@ -194,9 +198,11 @@ In addition, an object ```FlowSolver``` holds a ```FlowFieldCollection``` datacl
 ---
 ## Closing the loop: time-stepping, actuation, sensing and controllers
 
+---
+### Time-stepping a FlowSolver
+The ```FlowSolver``` class is intended to be seen, among other things, as capable of performing time-stepping using a series of inputs ```u_ctrl```, providing a series of outputs ```y_meas```. The time simulation is done one time step ```dt``` at a time, by using the ```FlowSolver.step(u_ctrl)``` method. The ```step``` method may be iterated in a loop in order to perform long simulations.
 
-### FlowSolver.step()
-FlowSolver as: u -> FlowSolver.step -> y
+The input ```u_ctrl``` may be defined by hand or stem from a controller in closed-loop (see below), some examples are found in the ```examples/``` folder.
 
 
 ---
