@@ -59,7 +59,7 @@ The toolbox allows the user to define actuators for forcing and sensors to probe
 
 
 ### Two benchmarks
-Two classic [oscillator flows](https://journals.aps.org/prfluids/pdf/10.1103/PhysRevFluids.1.040501) used for flow control are shipped with the current code.
+Two canonical [oscillator flows](https://journals.aps.org/prfluids/pdf/10.1103/PhysRevFluids.1.040501) often used for control are shipped with the current code.
 | Use-case | Description |
 | ------   | ----------- |
 | Cylinder | Flow past a cylinder at Re=100 |
@@ -83,7 +83,7 @@ The current roadmap is as follows:
 * Refactor and release additional control-related tools,
 * Update the project to [FEniCSx](https://fenicsproject.org/documentation/),
 * Sort and check all utility functions,
-* General form for operator computation,
+* Implement general form for operator computation,
 * Docker/venv/pip.
 
 
