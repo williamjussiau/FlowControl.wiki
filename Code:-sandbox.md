@@ -185,7 +185,12 @@ Utility class to gather fields (velocity, pressure and mixed)
 
 
 ---
-## Closing the loop: actuation, sensing and controllers
+## Closing the loop: time-stepping, actuation, sensing and controllers
+
+
+### FlowSolver.step()
+
+
 ### Actuators
 
 
@@ -355,8 +360,6 @@ New sensors can be defined by inheriting existing classes.
 Wrapper around ```control.StateSpace.forced_response```
 
 
----
-## FLowSolver.step()
 
 
 ---
