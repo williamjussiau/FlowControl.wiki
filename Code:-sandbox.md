@@ -356,14 +356,11 @@ New sensors can be defined by inheriting existing classes.
 
 
 
-
-
----
-## Controller
+### Controller
 #### What is this class
 ```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
 
-## What is ```step```
+#### What is ```Controller.step```
 Wrapper around ```control.StateSpace.forced_response```
 
 
