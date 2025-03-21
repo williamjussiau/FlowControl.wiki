@@ -115,7 +115,8 @@ The simulation should run seamlessly while providing information on the computed
 ### Initializations in general
 
 #### Parameter classes
-A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: ```py
+A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: 
+```py
 ParamFlow
 ParamMesh
 ParamControl
