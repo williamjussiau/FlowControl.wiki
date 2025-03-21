@@ -53,9 +53,9 @@ We give two examples with the code (the flow past a cylinder, and the flow over 
 
 
 ### 2️⃣  Attach sensors and actuators to an instance of a ```FlowSolver``` subclass
-In order to perform sensing and actuation (with the objective to close the loop), two dedicated abstract classes are proposed: ```Sensor``` and ```Actuator```. Both these classes implement behaviors common to all sensors or actuators. They are not aimed at being instantiated, but rather inherited.
+In order to perform sensing and actuation (with the objective to close the loop), two dedicated abstract classes are proposed: ```Sensor``` and ```Actuator```. Both these classes implement behaviors common to all sensors or actuators. They are not aimed at being instantiated directly, they need to be inherited before.
 
-The sensors and actuators are attached to a ```FlowSolver``` object as a list, embedded in a ```ParamControl``` object. By attaching several sensors or actuators, it is possible to generate Multiple-Input, Multiple-Output configurations for control. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
+The sensors and actuators are attached to a ```FlowSolver``` object as lists, through the ```ParamControl``` dataclass (as ```ParamControl.sensor_list, ParamControl.actuator_list```). By attaching several sensors or actuators, it is possible to generate Multiple-Input, Multiple-Output configurations for control. The call to ```Sensor```s and ```Actuator```s is made automatically by ```FlowSolver```.
 
 For the cylinder case, we give an example below. We create two actuators forcing boundary conditions (on the top and bottom poles of the cylinder, respectively), and three point probes at different locations in the wake. They are gathered in a ```ParamControl``` object, which is passed as an argument to initialize a ```CylinderFlowSolver```. 
 ```py
@@ -81,7 +81,7 @@ Once a use-case is defined by implementing the corresponding class inheriting ``
 1. (Optional) A ```Controller``` is synthesized or read from a file
 1. Time loop: iterate the ```FlowSolver.step(u)``` method, providing the 1D vector input ```u``` (open-loop or closed-loop using the ```Controller``` output) 
 
-A draft is given below. See the folder ```examples``` for more descriptive code.
+A draft is given below. See the folder ```examples``` for more exhaustive code.
 ``` py
 # Instantiate and initialize FlowSolver object
 fs = CylinderFlowSolver(...)
@@ -114,9 +114,15 @@ The simulation should run seamlessly while providing information on the computed
 ---
 ### Initializations in general
 
+#### Parameter classes
+A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: ```ParamFlow, ParamMesh, ParamControl, ParamTime, ParamRestart, ParamSave, ParamSolver, ParamIC```. All these dataclasses contain parameters used natively by ```FlowSolver```: flow parameters ($Re$...), start time and time step for simulation, save frequency, paths... 
+
+In addition, they inherit from the base class ```ParamFlowSolver``` which embeds a dictionary of ```user_data```. This dictionary is intended to be used for data unknown to ```FlowSolver``` (the latter never calls this dictionary), but by its subclasses. In other words, only the user is supposed to call the ```user_data``` field when inheriting from ```FlowSolver```.
+
+
 #### Mesh
-Mesh as ```xdmf```.
-User is responsible for mesh coherence with respect to boundary conditions.
+A mesh should be provided by the user in ```xdmf``` format. It should be compatible with the definition of boundaries and boundary conditions in the ```_make_boundaries, _make_bcs``` methods overriden by the user. The path to the mesh is embedded in the dataclass ```ParamMesh``` as a ```ParamMesh.meshpath: pathlib.Path```.
+
 
 #### Initialization of a FlowSolver
 Make all parameter structures from ```flowsolverparameters.py```
