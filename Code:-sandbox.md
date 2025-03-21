@@ -7,7 +7,7 @@ Under construction
 * ```U, P``` (capital) refer to the full fields $U(x,t), P(x,t)$, while ```u, p``` (small) refer to the perturbation fields $u'(x,t), p'(x,t)$ (see [[Numerical details]]). For boundary conditions, ```BC, bc``` follow the same convention, and more generally, all names refering to flow fields is following the convention.
 
 
-# Code: basic use
+# Code: basics
 
 ## Basic use
 ### 1️⃣  Choose a use-case: inherit the ```FlowSolver``` abstract class
@@ -103,7 +103,7 @@ The simulation should run seamlessly while providing information on the computed
 
 
 ---
-## More details
+# Code: advanced
 
 ### Initializations in general
 
@@ -198,8 +198,9 @@ In addition, an object ```FlowSolver``` holds a ```FlowFieldCollection``` datacl
 ### FlowSolver.step()
 FlowSolver as: u -> FlowSolver.step -> y
 
-### Actuators
 
+---
+### Actuators
 
 1. Principle
 ```Actuator``` is an abstract class that encapsulates a ```dolfin.Expression``` and other parameters. An actuator are passed as a parameter to a ```FlowSolver``` for instantiation, through an ```actuator_list``` in the ```ParamControl``` object. 
@@ -297,10 +298,11 @@ One can readily define a new actuator by inheriting the base class ```Actuator``
 * Assign ```self.expression = expression``` at the end of ```def load_expression(self, flowsolver)```.
 
 
+
+
+
 ---
 ### Sensors
-
-
 
 
 
@@ -355,35 +357,36 @@ New sensors can be defined by inheriting existing classes.
 
 
 
-
+---
 ### Controller
-#### What is this class
-```control.StateSpace``` encapsulating a current state ```x``` and potentially a ```file```
+The class ```Controller``` aims at implementing a LTI system used as a controller in a closed-loop. It inherits from ```control.StateSpace``` (LTI system) while encapsulating two additional attributes:
+* The current plant state ```x```, notably for performing the time simulation of the controller, 
+* (Optional) A ```file``` from which the controller was read (e.g. if it was synthesized in Matlab and imported in Python). 
 
-#### What is ```Controller.step```
-Wrapper around ```control.StateSpace.forced_response```
+As such, it overrides methods from ```control.StateSpace``` for LTI systems: addition, multiplication, concatenation, etc., as well as inversion.
 
+Additionally, the class ```Controller``` implements a ```Controller.step(y, dt)``` method, which advances the time simulation with a step ```dt``` using the input ```y``` from the current internal state ```self.x```. The method itself is merely a wrapper around ```control.StateSpace.forced_response``` with dimension manipulations.
 
 
 
 ---
-## Saving files
+## Saving and restarting
 #### save every
 
 * Restart (show graph)
-* Modify the equations, the numerical schemes and the solvers used for the time simulation,
-* Use it as backend in an optimization tool (as in [Jussiau, W., Demourant, F., Leclercq, C., & Apkarian, P. (2025). Control of a Class of High-Dimensional Nonlinear Oscillators: Application to Flow Stabilization. IEEE Transactions on Control Systems Technology.](https://ieeexplore.ieee.org/abstract/document/10884641/)).
+
+
+## Modify eq, schemes...
+* Modify the equations, the numerical schemes and the solvers used for the time simulation
 
 
 
-
----
 ---
 
 # Code: utility
 
 
-
+* Use it as backend in an optimization tool (as in [Jussiau, W., Demourant, F., Leclercq, C., & Apkarian, P. (2025). Control of a Class of High-Dimensional Nonlinear Oscillators: Application to Flow Stabilization. IEEE Transactions on Control Systems Technology.](https://ieeexplore.ieee.org/abstract/document/10884641/)).
 * Operator computation
 * Frequency response computation
 * Export utils (spy, save)
