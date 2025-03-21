@@ -4,7 +4,7 @@ Under construction
 
 ## Conventions in the code
 * Before every method name, the ```_``` prefix is used whenever the method is not intended to be used outside of the body of the class.
-* ```U, P``` (capital) refer to the full field $U(x,t)$, while ```u, p``` (small) refer to the perturbation fields $u'(x,t), p'(x,t)$ (see [[Numerical details]]). For boundary conditions, ```BC, bc``` follow the same convention.
+* ```U, P``` (capital) refer to the full fields $U(x,t), P(x,t)$, while ```u, p``` (small) refer to the perturbation fields $u'(x,t), p'(x,t)$ (see [[Numerical details]]). For boundary conditions, ```BC, bc``` follow the same convention, and more generally, all names refering to flow fields is following the convention.
 
 
 # Code: basic use
