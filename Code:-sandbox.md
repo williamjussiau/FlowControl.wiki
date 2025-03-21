@@ -115,7 +115,16 @@ The simulation should run seamlessly while providing information on the computed
 ### Initializations in general
 
 #### Parameter classes
-A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: ```ParamFlow, ParamMesh, ParamControl, ParamTime, ParamRestart, ParamSave, ParamSolver, ParamIC```. All these dataclasses contain parameters used natively by ```FlowSolver```: flow parameters ($Re$...), start time and time step for simulation, save frequency, paths... 
+A handful of parameters are embedded in dataclasses prefixed with ```Param*```, defined in the file ```flowsolverparameters.py```: ```py
+ParamFlow
+ParamMesh
+ParamControl
+ParamTime
+ParamRestart
+ParamSave
+ParamSolver
+ParamIC``` 
+All these dataclasses contain parameters used natively by ```FlowSolver```: flow parameters ($Re$...), start time and time step for simulation, save frequency, paths... 
 
 In addition, they inherit from the base class ```ParamFlowSolver``` which embeds a dictionary of ```user_data```. This dictionary is intended to be used for data unknown to ```FlowSolver``` (the latter never calls this dictionary), but by its subclasses. In other words, only the user is supposed to call the ```user_data``` field when inheriting from ```FlowSolver```.
 
