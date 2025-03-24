@@ -377,7 +377,13 @@ Additionally, the class ```Controller``` implements a ```Controller.step(y, dt)`
 
 ---
 ## Saving and restarting
-#### save every
+#### save every, start from 0 and save structure
+[fig_save.pdf](https://github.com/user-attachments/files/19432805/fig_save.pdf)
+
+#### Restart
+[fig_restart.pdf](https://github.com/user-attachments/files/19432810/fig_restart.pdf)
+
+
 
 * Restart (show graph)
 
