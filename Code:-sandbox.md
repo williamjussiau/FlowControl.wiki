@@ -443,12 +443,10 @@ We assume that we have performed a first simulation starting at time `ParamTime_
 
 By doing so, the second simulation should be reading the correct index in the `xdmf/h5` files saved by the first simulation, and use it as an initial condition for starting.
 
-The process is summarized below.
+The process is summarized below, and an example can be found in `examples/cylinder/cylindeflowsolver.py`.
+
 <img src="https://github.com/user-attachments/assets/97b65fcd-f1b5-4484-ada6-77e3ab380e95" alt="Illustration of the restarting process from saved files" width="600"/>
 
-
-
-* Restart (show graph)
 
 
 
