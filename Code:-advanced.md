@@ -337,7 +337,7 @@ This is particularly important to explain the next section.
 
 
 ### Restart a simulation from an arbitrary time instant $t$
-In order to restart a simulation from an arbitrary time instant, the process is a bit tricky due to FEniCS' way of saving and retrieving fields from the `xdmf/h5` files.
+:warning: In order to restart a simulation from an arbitrary time instant, the process is a bit tricky due to FEniCS' way of saving and retrieving fields from the `xdmf/h5` files.
 
 We assume that we have performed a first simulation starting at time `ParamTime_1.Tstart`, with known parameters `ParamSave_1.save_every` and `ParamTime_1.dt`. In that case, we know that saved time steps correspond to instants multiple of `ParamSave_1.save_every * ParamTime_1.dt`. In consequence, it is only possible to restart a simulation from such a time instant (otherwise leading to an error). In order to perform a second simulation restarting from the first one, we proceed as follows:
 * set `ParamRestart_2.Trestartfrom = ParamTime_1.Tstart`. It indicates to the solver the location of the files to read the fields.
@@ -351,6 +351,7 @@ The process is summarized below, and an example can be found in `examples/cylind
 <p align="center">
 <img src="https://github.com/user-attachments/assets/97b65fcd-f1b5-4484-ada6-77e3ab380e95" alt="Illustration of the restarting process from saved files" width="600">
 </p>
+
 
 
 
