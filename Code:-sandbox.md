@@ -409,7 +409,7 @@ Several full fields fields are saved simultaneously: $U(t)$ (current velocity `U
 
 ### Start from initial condition (IC) at $t=0$
 At every simulated time step (starting from $t=0$, with `ParamTime.Tstart=0`), we evaluate whether the step is a multiple of `ParamSave.save_every`. If it is, the current field is saved as a `xdmf/h5` file. The file structure is summarized below. 
-<img src="https://github.com/user-attachments/assets/14fc68ee-7572-4e21-9c3a-59063612bf9d" alt="Illustration of the saving process" width="600"/>
+<img src="https://github.com/user-attachments/assets/14fc68ee-7572-4e21-9c3a-59063612bf9d" alt="Illustration of the saving process" width="600" align=center/>
 
 It is important to note that fields are referenced in two different ways in the `xdmf` and `h5` files. 
 * In the `xdmf` file, they are referenced with the corresponding time instant. A field has the following structure:
@@ -445,7 +445,7 @@ By doing so, the second simulation should be reading the correct index in the `x
 
 The process is summarized below, and an example can be found in `examples/cylinder/cylindeflowsolver.py`.
 
-<img src="https://github.com/user-attachments/assets/97b65fcd-f1b5-4484-ada6-77e3ab380e95" alt="Illustration of the restarting process from saved files" width="600"/>
+<img src="https://github.com/user-attachments/assets/97b65fcd-f1b5-4484-ada6-77e3ab380e95" alt="Illustration of the restarting process from saved files" width="600" align=center/>
 
 
 
