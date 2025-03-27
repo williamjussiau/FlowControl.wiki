@@ -439,7 +439,7 @@ In order to restart a simulation from an arbitrary time instant, the process is 
 We assume that we have performed a first simulation starting at time `ParamTime_1.Tstart`, with known parameters `ParamSave_1.save_every` and `ParamTime_1.dt`. In that case, we know that saved time steps correspond to instants multiple of `ParamSave_1.save_every * ParamTime_1.dt`. In consequence, it is only possible to restart a simulation from such a time instant (otherwise leading to an error). In order to perform a second simulation restarting from the first one, we proceed as follows:
 * set `ParamRestart_2.Trestartfrom = ParamTime_1.Tstart`. It indicates to the solver the location of the files to read the fields.
 * set `ParamRestart_2.dt_old` and `ParamRestart.save_every_old` to their corresponding values in `ParamTime_1`. This ensures that the fields are retrieved correctly, and permits changing the time step between the two simulations if necessary.
-* set `ParamTime_2.Tstart` as a multiple of `ParamSave_1.save_every * ParamTime_1.dt`, for example as `ParamTime_1.Tf`.
+* set `ParamTime_2.Tstart` as a multiple of `ParamSave_1.save_every * ParamTime_1.dt`, for example as `ParamTime_1.Tf`. From this information and the previous point, the solver will deduce the right index to read in the `h5` file.
 
 By doing so, the second simulation should be reading the correct index in the `xdmf/h5` files saved by the first simulation, and use it as an initial condition for starting.
 
