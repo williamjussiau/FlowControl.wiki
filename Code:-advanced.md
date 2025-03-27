@@ -3,7 +3,7 @@
 * `U, P` (capital) refer to the full fields $U(x,t), P(x,t)$, while `u, p` (small) refer to the perturbation fields $u'(x,t), p'(x,t)$ (see [[Numerical details]]). For boundary conditions, `BC, bc` follow the same convention, and more generally, all names refering to flow fields is following the convention.
 
 
-## Code: advanced
+## Advanced uses
 
 ### Initializations
 
