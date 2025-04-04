@@ -1,6 +1,6 @@
 ## Installation 🛠️
 ### conda
-The ```conda```  environment required to run the code can be extracted from the file ```environment.yml```. Additional path tweaking with ```conda-develop``` may be required for all FEniCS (```dolfin``` module) and custom modules to be found.
+The ```conda```  environment required to run the code can be extracted from the file ```environment.yml```. 
 
 The environment file should look like this:
 ```yml
@@ -16,6 +16,11 @@ dependencies:
   - pandas=2.2.3
   - control=0.10.1
 ```
+
+It is important that `python` is installed with a version `>=3.10` because `dataclasses` are being used. Also, it is important that the latest version of `fenics` is used (namely `2019.1.0`).
+
+Additional path tweaking with `conda develop` may be required for `fenics` (imported as the `dolfin` module in Python). It is also important to add custom modules of the `flowsolver` toolbox to the Python path thanks to `conda develop`.
+
 
 
 ### Docker :whale:
