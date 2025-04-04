@@ -1,7 +1,7 @@
 Under construction
 
-* Operator computation
-* Frequency response computation
+* Operator computation: A, B, C, D, E (mass matrix)
+* Frequency response computation: H(jw) = C*inv(sI-A)^{-1}*B(+D)
 * Export utils (spy, save)
 * Debug utils (export subdomains)
 * Mpi utils (= shortcuts)
