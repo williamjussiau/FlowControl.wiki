@@ -83,7 +83,7 @@ The perturbation velocity boundary condition on this boundary is always $(0, 0)$
 
 
 ---
-#### FlowField and FlowFieldCollection
+#### `FlowField` and `FlowFieldCollection`
 Some helper classes were defined to embed flow fields more easily, especially because FEniCS might sometimes need the velocity and pressure fields separately, or merged into a single object. The dataclass `FlowField` provides this utility: it contains a velocity field `u`, a pressure field `p` and the merged field `up`, all as `dolfin.Function`s.
 
 In order to split a `up` field into the corresponding `u, p` fields, the method `dolfin.Function.split` may be used. In order to reverse the operation and merge `u, p` into a single field `up`, the method `FlowSolver.merge` is advised.
