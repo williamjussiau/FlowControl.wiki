@@ -289,12 +289,12 @@ All files are saved in the folder specified in the `ParamSave.path_out`. It is a
 ```py
   cwd = Path(__file__).parent
   params_save = flowsolverparameters.ParamSave(
-      save_every=5, path_out=cwd / "data_output"
+      save_every=xxx, path_out=cwd / "data_output"
   )
 ```
 
 #### Format
-FEniCS is able to save fields in the `xdmf` [format](https://www.xdmf.org/index.php/Main_Page)], a usual choice for high-performance computing. This format differentiates two types of data: meta-data, stored using [XML](https://en.wikipedia.org/wiki/XML) in the `.xdmf` file, and value data, stored using [HDF5](https://en.wikipedia.org/wiki/HDF5) in the `.h5` file. In other words, a single field being saved produces two files.
+FEniCS is able to save fields in the `xdmf` [format](https://www.xdmf.org/index.php/Main_Page), a usual choice for high-performance computing. This format differentiates two types of data: meta-data, stored using [XML](https://en.wikipedia.org/wiki/XML) in the `.xdmf` file, and value data, stored using [HDF5](https://en.wikipedia.org/wiki/HDF5) in the `.h5` file. In other words, a single field being saved produces two files.
 
 #### Frequency
 In the developed toolbox, when performing a simulation, fields can be saved at a given frequence: `ParamSave.save_every` parameter. As its name suggests, it saves the current field only at every `ParamSave.save_every` time step of the simulation. 
