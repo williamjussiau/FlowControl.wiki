@@ -34,6 +34,6 @@ After the `conda` environment has been set-up correctly, you can test the instal
 1. Try importing FEniCS with `import dolfin`
 2. Run examples from the `examples` folder:
 * `examples/cylinder/cylinderflowsolver.py` and `examples/cavity/cavityflowsolver.py` (or the corresponding files `run_*.py`) with Python for time simulations, 
-* `mpitest/demo_poisson.py` with MPI (e.g. `mpirun -np 2 mpitest/demo_poisson.py`) to check that the parallel tools are running smoothly.
+* `mpitest/demo_poisson.py` with MPI (e.g. `mpirun -np 2 demo_poisson.py`) to check that the parallel tools are running smoothly.
 
 
