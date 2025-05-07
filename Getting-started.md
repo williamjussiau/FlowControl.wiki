@@ -30,8 +30,9 @@ Additional path tweaking is sometines required for FEniCS to be found through th
 
 
 ## Run examples
-After the ```conda``` environment has been set-up correctly, you can test the installation from a Python terminal:
-1. Try importing FEniCS with ```import dolfin```
-2. Run examples from the ```examples``` folder: ```examples/cylinder/cylinderflowsovler.py``` and ```examples/cavity/cavityflowsolver.py```. The ```main``` method of these scripts should launch fast simulations, only for testing purposes.
+After the `conda` environment has been set-up correctly, you can test the installation from a Python terminal:
+1. Try importing FEniCS with `import dolfin`
+2. Run examples from the `examples` folder: 
+`examples/cylinder/cylinderflowsolver.py` and `examples/cavity/cavityflowsolver.py` (or the corresponding files `run_*.py`) for time simulations, and `mpitest/demo_poisson.py` to check that the MPI configuration is running smoothly.
 
 
