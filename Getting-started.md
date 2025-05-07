@@ -19,7 +19,7 @@ dependencies:
 
 It is important that `python` is installed with a version `>=3.10` because `dataclasses` are being used. Also, it is important that the latest version of `fenics` is used (namely `2019.1.0`).
 
-The folders `flowcontrol` and `utils` in the root folder should be appended to Python module path, for example with `conda develop` or directly creating a `conda.pth` file in your environment `site-packages`. 
+The folders `flowcontrol` and `utils` in the root folder should be appended to the Python system path. To do that, either use `conda develop` or create a `conda.pth` file in `<YOUR_ENV_PATH>/lib/python3.12/site-packages/` containing the absolute paths to the `flowcontrol` and `utils` folders.
 
 Additional path tweaking is sometines required for FEniCS to be found through the `dolfin` module.
 
