@@ -35,7 +35,7 @@ Additional path tweaking is sometines required for FEniCS to be found through th
 After the `conda` environment has been set-up correctly, you can test the installation from a Python terminal:
 1. Try importing FEniCS with `import dolfin`
 2. Run examples from the `examples` folder:
-* `examples/cylinder/cylinderflowsolver.py` and `examples/cavity/cavityflowsolver.py` (or the corresponding files `run_*.py`) with Python for time simulations, 
+* `cylinder/run_cylinder_example.py` and `cavity/run_cavity_example.py` with Python for time simulations, 
 * `mpitest/demo_poisson.py` with MPI (e.g. `mpirun -np 2 demo_poisson.py`) to check that the parallel tools are running smoothly.
 
 ⚠️ If you observe that `mpirun` is excessively slow, you might want to have a look at [this thread about MPI and OpenMP](https://fenicsproject.discourse.group/t/mumps-in-parallel-slower-than-in-serial/662).
