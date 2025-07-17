@@ -24,7 +24,8 @@ conda env create -n fenics --file environment.yml
 conda-develop src
 ```
 
-It is important that `python` is installed with a version `>=3.10` because `dataclasses` are being used. Also, it is important that the latest version of `fenics` is used (namely `2019.1.0`).
+It is important that `python` is installed with a version `>=3.10` because `dataclasses` are being used. Versions above `3.11` tend to raise a warning that does not impede the way the tool works, so this constraint may be relaxed. 
+Also, it is important that the latest version of `fenics` is used (namely `2019.1.0`).
 
 The folder `src` in the root folder should be appended to the Python system path. To do that, either use `conda-develop src` from the root, or (manually) create a `conda.pth` file in `<YOUR_ENV_PATH>/lib/python3.xx/site-packages/` containing the absolute paths to the `src` folder.
 
