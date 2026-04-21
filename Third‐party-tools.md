@@ -6,6 +6,7 @@ No meshing tools are shipped with this code, but [gmsh](https://gmsh.info/) (and
 
 Beware that the user is the sole responsible for the conherence of the mesh with respect to their definition of the boundaries (overriden ```_make_boundaries()``` method) and boundary conditions (overriden ```_make_bcs()``` method).
 
+For mesh conversion, the tool FEconv can prove to be useful - see [the Github repo](https://github.com/victorsndvg/FEconv) and [the website](https://victorsndvg.github.io/FEconv/description.xhtml). It was especially useful to convert meshes from FreeFem++ to FEniCS, in order to replicate results.
 
 
 ## Visualization
